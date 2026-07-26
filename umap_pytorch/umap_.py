@@ -28,18 +28,18 @@ from scipy.sparse import tril as sparse_tril, triu as sparse_triu
 import scipy.sparse.csgraph
 import numba
 
-import umap.distances as dist
+from . import distances as dist
+from . import sparse
 
-import umap.sparse as sparse
 
-from umap.utils import (
+from .utils import (
     submatrix,
     ts,
     csr_unique,
     fast_knn_indices,
 )
-from umap.spectral import spectral_layout, tswspectral_layout
-from umap.layouts import (
+from .spectral import spectral_layout, tswspectral_layout
+from .layouts import (
     optimize_layout_euclidean,
     optimize_layout_generic,
     optimize_layout_inverse,

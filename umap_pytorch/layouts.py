@@ -2,8 +2,9 @@ import numba
 import numpy as np
 from tqdm.auto import tqdm
 
-import umap.distances as dist
-from umap.utils import tau_rand_int
+from . import distances as dist
+
+from .utils import tau_rand_int
 
 
 @numba.njit()

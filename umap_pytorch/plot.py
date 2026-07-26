@@ -39,7 +39,7 @@ import sklearn.neighbors
 
 from matplotlib.patches import Patch
 
-from umap.utils import submatrix, average_nn_distance
+from .utils import submatrix, average_nn_distance
 
 from bokeh.plotting import show as show_interactive
 from bokeh.plotting import output_file, output_notebook

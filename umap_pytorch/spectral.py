@@ -11,8 +11,8 @@ from sklearn.manifold import SpectralEmbedding
 from sklearn.metrics import pairwise_distances
 from sklearn.metrics.pairwise import _VALID_METRICS as SKLEARN_PAIRWISE_VALID_METRICS
 
-from umap.distances import pairwise_special_metric, SPECIAL_METRICS
-from umap.sparse import SPARSE_SPECIAL_METRICS, sparse_named_distances
+from .distances import pairwise_special_metric, SPECIAL_METRICS
+from .sparse import SPARSE_SPECIAL_METRICS, sparse_named_distances
 
 
 def component_layout(
