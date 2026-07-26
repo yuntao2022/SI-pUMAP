@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "umap-pytorch"
+version = "0.1.0"
+description = "A PyTorch-oriented implementation of Parametric Uniform Manifold Approximation and Projection"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = [
+    "dimension reduction",
+    "manifold learning",
+    "collective variables",
+    "parametric UMAP",
+    "pytorch",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+
+dependencies = [
+    "numpy>=1.23",
+    "scipy>=1.9",
+    "scikit-learn>=1.2",
+    "numba>=0.57",
+    "pynndescent>=0.5.10",
+    "torch>=2.1",
+    "tqdm>=4.64",
+]
+
+[project.urls]
+Homepage = "https://github.com/yuntao2022/Parametric_UMAP_PyTorch"
+Repository = "https://github.com/yuntao2022/Parametric_UMAP_PyTorch"
+Issues = "https://github.com/yuntao2022/Parametric_UMAP_PyTorch/issues"
+
+[project.optional-dependencies]
+plot = [
+    "matplotlib>=3.7",
+    "pandas>=1.5",
+    "seaborn>=0.12",
+    "scikit-image>=0.20",
+]
+test = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+]
+dev = [
+    "build>=1.0",
+    "mypy>=1.8",
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+    "twine>=5.0",
+]
+
+[tool.setuptools.packages.find]
+include = [
+    "umap_pytorch",
+    "umap_pytorch.*",
+]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true

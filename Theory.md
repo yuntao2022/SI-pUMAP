@@ -1,0 +1,80 @@
+### Implementation Details of Parametric UMAP in `parametric_umap_pytorch.py`
+
+Assume we have a metric space $(\mathbb{R}^D,\operatorname{dist})$, a set $X:=\{\boldsymbol{x}_1,\boldsymbol{x}_2,\cdots,\boldsymbol{x}_n\}\subseteq \mathbb{R}^D$, and a fully connected feedforward neural network $f_\boldsymbol{\Phi}:\mathbb{R}^D\rightarrow \mathbb{R}^d, \;\boldsymbol{x}\mapsto f_{\Phi}(\boldsymbol{x})=\boldsymbol{y}$. $d$ is determined by the hyper-parameter `n_components`. The architecture of $f_{\boldsymbol{\Phi}}$ is specified by the `encoder` hyperparameter.
+
+First, we construct two undirected weighted graphs for $X$ and $Y:=\{f_{\Phi}(\boldsymbol{x}_1),f_{\Phi}(\boldsymbol{x}_2),\cdots,f_{\Phi}(\boldsymbol{x}_n)\}$, respectively. The graphs are constructed following the procedure described in [1].
+
+- We construct an undirected weighted graph for $X$ as follows. First, we use nearest-neighbour descent algorithm to identify $k$ nearest neighbours for each $\boldsymbol{x}_i$, denoted by $X_i:=\{\boldsymbol{x}_{i_1},\cdots,\boldsymbol{x}_{i_k}\}$. Here, $k$ is determined by the hyperparameter `n_neighbors`. We next define a directed weighted graph $G:=(X,E,w)$, where $E:=\{(\boldsymbol{x}_i,\boldsymbol{x}_{i_j}):1\leq i\leq n, 1\leq j\leq k\}$ and $w(\boldsymbol{x}_i,\boldsymbol{x}_{i_j}):=\exp(-\max[0,\operatorname{dist}(\boldsymbol{x}_i,\boldsymbol{x}_{i_j})-\rho_i]/\sigma_i)$. In the definition of $w$, $\rho_i:=\min\{\operatorname{dist}(\boldsymbol{x}_i,\boldsymbol{x}_{i_j}):1\leq j\leq k, \operatorname{dist}(\boldsymbol{x}_i,\boldsymbol{x}_{i_j})>0\}$ and $\sigma_i$ is determined by numerically solving $\sum_{j=1}^k\exp(-\max[0,\operatorname{dist}(\boldsymbol{x}_i,\boldsymbol{x}_{i_j})-\rho_i]/\sigma_i)=\log_2k$. Then, we consider the adjacency matrix of $G$,  denoted  by A. We symmetrize $A$ to obtain $B:=A+A^\top-A\circ A^\top$, where $\circ$ denotes the Hadamard product of two matrices. Viewed as an adjacency matrix, $B$ defines an undirected weighted graph. Let $b_{ij}$ denote the $(i,j)$-th entry of $B$. $B$ is sparse.
+
+- We construct an undirected weighted graph for $Y$ as follows. We define an undirected weighted graph $G^\prime\equiv(Y,E^\prime,c_{ij}(\boldsymbol{\Phi}))$, where $E^\prime:=\{(f_{\boldsymbol{\Phi}}(\boldsymbol{x}_i)
+  ,f_{\boldsymbol{\Phi}}(\boldsymbol{x}_j)):1\leq i, j\leq n\}$ and $c_{ij}(\boldsymbol{\Phi}):=\frac{1}{1+a\left\|f_{\boldsymbol{\Phi}}(\boldsymbol{x}_i)-f_{\boldsymbol{\Phi}}(\boldsymbol{x}_j)\right\|_2^{2b}
+  }$. In the definition of $c_{ij}(\boldsymbol{\Phi})$, the parameters $a$ and $b$ are determined by numerically by fitting, in the least-squares sense, the following nonsmooth function: $\psi(\boldsymbol{y}_i,\boldsymbol{y}_{j})=1$ if $\|\boldsymbol{y}_i-\boldsymbol{y}_{j}\|_2\leq \text{min-dist}$, and $\psi(\boldsymbol{y}_i,\boldsymbol{y}_{j})=\exp(-\|\boldsymbol{y}_i-\boldsymbol{y}_{j}\|_2+\text{min-dist})$ otherwise.  `min_dist` is a hyperparameter. $C:=(c_{ij}(\boldsymbol{\Phi}))_{1\leq i,j\leq n}$ is dense.
+
+We define the loss function as follows.
+$$
+\mathcal L_{\mathrm{batch}}(\boldsymbol{\Phi})
+=
+\frac{1}{M(1+K)}
+\sum_{r=1}^{M}
+\left[
+-\ln c_{i_rj_r}(\boldsymbol{\Phi})
+-\gamma
+\sum_{s=1}^{K}
+\ln\left(
+1-c_{i_r\nu_{r,s}}(\boldsymbol{\Phi})
+\right)
+\right].
+$$
+$M$ is the number of positive edges in the current mini-batch. It is at most `batch_size`; the final mini-batch may contain fewer than `batch_size` edges. $\gamma$ denotes the hyperparameter `repulsion_strength`; and $K$ denotes the hyperparameter `negative_sample_rate`. The indices $i_r$, $j_r$, and $\nu_{r,s}$, where $1\leq r\leq M$ and $1\leq s\leq K$, are determined as follows.
+
+Let $T$ denote the hyperparameter `n_epochs`. Note that `n_epochs` is different from `training_epoch`. Define $\widetilde{\mathcal E}:=\left\{(i,j):b_{ij}\geq \frac{\max_{i,j} b_{i,j}}{T},\;\lfloor Tb_{ij}\rfloor>0
+\right\}$. Let $N_{pos}$ denote the hyperparameter `edge_samples_per_epoch`. 
+
+We sample (with replacement) $N_{pos}$ pairs independently from $\widetilde{\mathcal E}$ according to the distribution $p_{ij}=\frac{b_{ij}}{\displaystyle\sum_{(u,v)\in\widetilde{\mathcal E}}b_{uv}}$, and denote them by $A:=\{(i_r,j_r):1\leq r \leq N_{pos}\}$. For each $(i_r,j_r)\in A$, we sample (with replacement) $K$ points independently and uniformly from $\{1,2,\cdots,n\}$, and denote the sampled indices by $\nu_{r,s}$, $1\leq s\leq K$.
+
+Taking expectations, Eq. (1) can be approximated by
+$$
+\begin{aligned}
+\mathcal L_{\mathrm{batch}}(\boldsymbol{\Phi})\approx
+\frac{1}{1+K}\Bigg[&\sum_{(i,j)\in\widetilde{\mathcal E}}
+\frac{b_{ij}}{\displaystyle\sum_{(u,v)\in\widetilde{\mathcal E}}b_{uv}}
+\big[-\ln c_{ij}(\boldsymbol{\Phi})\big]
++\gamma K\sum_{i=1}^{n}\left(\sum_{j:(i,j)\in\widetilde{\mathcal E}}\frac{b_{ij}}{\displaystyle\sum_{(u,v)\in\widetilde{\mathcal E}}b_{uv}}\right)\left(\frac1n\sum_{\ell=1}^{n}
+-\ln\big[1-c_{i\ell}(\boldsymbol{\Phi})\big]
+\right)\Bigg].
+\end{aligned}
+$$
+
+> We hope that the graph $C$ generated by $Y$ resembles the graph $B$ generated by $X$. This motivates us to minimize the KL divergence between the two graphs, defined as follows:
+> $$
+> \begin{aligned}
+> L_{ref}
+> := \sum_{1 \leq i \neq j \leq n}
+> \left[
+> b_{ij}\ln\left(\frac{b_{ij}}{c_{ij}}\right)
+> +
+> (1-b_{ij})\ln\left(\frac{1-b_{ij}}{1-c_{ij}}\right)
+> \right] 
+> =
+> \sum_{1 \leq i \neq j \leq n}
+> \left[
+> b_{ij}\ln b_{ij}
+> +
+> (1-b_{ij})\ln(1-b_{ij})
+> \right] -
+> \sum_{1 \leq i \neq j \leq n}
+> \left[
+> b_{ij}\ln c_{ij}
+> +
+> (1-b_{ij})\ln(1-c_{ij})
+> \right].
+> \end{aligned}
+> $$
+> Since $B$ is constant, we instead minimize $\widetilde{L}_{ref}:=-\sum_{1 \leq i \neq j \leq n}
+> \left[
+> b_{ij}\ln c_{ij}
+> +
+> (1-b_{ij})\ln(1-c_{ij})
+> \right]$.  Directly evaluating the full fuzzy-set cross-entropy requires considering $O(n^2)$ pairs. The implementation therefore optimizes a stochastic surrogate objective: positive pairs are sampled according to their high-dimensional membership strengths, while negative endpoints are sampled uniformly from all observations. This surrogate is motivated by the full UMAP objective but is not, in general, an unbiased estimator of it.
+
+Finally, we train the neural network $f_{\Phi}$ to minimize $\mathcal L_{\mathrm{batch}}(\boldsymbol{\Phi})$. The hyperparameters `training_epoch`, `optimizer_lr`, and `optimizer_class`  are standard training configuration options. We also use the learning rate scheduler `ReduceLROnPlateau`, which can be configured using `lr_scheduler_factor=0.5`, `lr_scheduler_patience=5` and `lr_scheduler_min_lr=1e-7`.
