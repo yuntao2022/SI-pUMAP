@@ -1,22 +1,20 @@
 # umap-pytorch
 
-A PyTorch-oriented implementation of Parametric UMAP for dimensionality reduction and manifold learning.
+A PyTorch implementation of Parametric UMAP for dimensionality reduction and manifold learning.
 
-| Category    | Dependency   | Version Requirement |
-| ----------- | ------------ | ------------------- |
-| Environment | Python       | `>=3.10,<3.13`      |
-| Environment | PyTorch      | `>=2.1`             |
-| Core        | numpy        | `>=1.23`            |
-| Core        | scipy        | `>=1.9`             |
-| Core        | scikit-learn | `>=1.2`             |
-| Core        | numba        | `>=0.57`            |
-| Core        | pynndescent  | `>=0.5.10`          |
-| Core        | torch        | `>=2.1`             |
-| Core        | tqdm         | `>=4.64`            |
+## Requirements
+
+- Python 3.10–3.12
+
+Install the required dependencies with:
+
+```bash
+python -m pip install torch numpy scipy scikit-learn numba pynndescent tqdm
+```
 
 ## Installation
 
-Install from source:
+Install the latest version from source:
 
 ```bash
 git clone https://github.com/yuntao2022/Parametric_UMAP_PyTorch.git
@@ -24,7 +22,7 @@ cd Parametric_UMAP_PyTorch
 python -m pip install .
 ```
 
-For development:
+For development, install the package in editable mode:
 
 ```bash
 python -m pip install -e .
@@ -40,8 +38,8 @@ import torch.nn as nn
 torch.manual_seed(42)
 features = torch.rand(10000, 10)
 
-input_dim=10
-output_dim=2
+input_dim= 10
+output_dim= 2
 
 class FNN(nn.Module):
     def __init__(self, input_dim, output_dim):
@@ -64,7 +62,7 @@ reducer = ParametricUMAP(
     min_dist=0.8,
     n_components=output_dim,
     metric="euclidean",
-    # In the custom implementation, this parameter may still affect the retention of low-	     weight edges
+
     n_epochs=500,
     # Number of positive UMAP edges sampled during each PyTorch training epoch
     edge_samples_per_epoch=100_000,
@@ -89,7 +87,14 @@ reducer = ParametricUMAP(
     random_state=42,
     verbose=True,
 )
-distances_reduced = reducer.fit_transform(features)
+embedding = reducer.fit_transform(features)
 ```
 
-See more examples on molecular dynamcis simulation dataset of alanine dipeptide, chignolin and trp-cage in  `examples/`.
+Additional examples using molecular dynamics datasets for alanine dipeptide, chignolin, and Trp-cage are available in the `examples/` directory.
+
+To run the examples, install the additional dependencies:
+
+```bash
+python -m pip install plotly mdtraj
+```
+
