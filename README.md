@@ -92,4 +92,4 @@ reducer = ParametricUMAP(
 distances_reduced = reducer.fit_transform(features)
 ```
 
-See examples on molecular dynamcis simulation dataset of alanine dipeptide, chignolin and trp-cage in  `examples/`.
+See more examples on molecular dynamcis simulation dataset of alanine dipeptide, chignolin and trp-cage in  `examples/`.
