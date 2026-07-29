@@ -127,7 +127,7 @@ examples/
 │   └── RMSD/
 │
 └── trp-cage/
-		├──	trp_cage.pdb
+	├──	trp_cage.pdb
     ├── cluster structures/
     ├── conformation_pdb.ipynb
     ├── parametric UMAP/
