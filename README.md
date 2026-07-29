@@ -2,17 +2,17 @@
 
 A PyTorch implementation of Parametric UMAP for dimensionality reduction and manifold learning.
 
-## Requirements
+### Requirements
 
-- Python 3.10–3.12
+- Python 3.11–3.12
 
-Install the required dependencies with:
+Dependencies:
 
 ```bash
 python -m pip install torch numpy scipy scikit-learn numba pynndescent tqdm
 ```
 
-## Installation
+### Installation
 
 Install the latest version from source:
 
@@ -25,22 +25,25 @@ python -m pip install .
 For development, install the package in editable mode:
 
 ```bash
+git clone https://github.com/yuntao2022/Parametric_UMAP_PyTorch.git
+cd Parametric_UMAP_PyTorch
 python -m pip install -e .
 ```
 
-## Usage
+### A minimal example
 
 ```python
 from umap_pytorch.parametric_umap_pytorch import ParametricUMAP
 import torch
 import torch.nn as nn
 
+# Generate input data: 
 torch.manual_seed(42)
 features = torch.rand(10000, 10)
-
 input_dim= 10
 output_dim= 2
 
+# Define the neural network
 class FNN(nn.Module):
     def __init__(self, input_dim, output_dim):
         super().__init__()
@@ -54,27 +57,26 @@ class FNN(nn.Module):
         return self.net(x)
 custom_encoder = FNN(input_dim, output_dim)
 
+# Parametric UMAP
 reducer = ParametricUMAP(
-    batch_size=2048,
-    dims=[input_dim],
-    # UMAP graph construction parameters
+    # UMAP parameters
     n_neighbors=500,
     min_dist=0.8,
+  	dims=[input_dim],
     n_components=output_dim,
     metric="euclidean",
-
-    n_epochs=500,
-    # Number of positive UMAP edges sampled during each PyTorch training epoch
+		negative_sample_rate=1,
+    repulsion_strength=1.0,
+    # Parameters for the sampling trick (ref. Theory_of_Parametric_UMAP.pdf)
+  	n_epochs=500,
     edge_samples_per_epoch=100_000,
     edge_sample_with_replacement=True,
-    # PyTorch encoder training parameters
+    # PyTorch training parameters
+  	batch_size=2048,
     training_epoch=100,
-    negative_sample_rate=1,
-    repulsion_strength=1.0,
     encoder=custom_encoder,
     optimizer_lr=1e-3,
     optimizer_class=torch.optim.Adam,
-    # Training stability parameters
     gradient_clip_value=4.0,
     use_lr_scheduler=True,
     lr_scheduler_factor=0.5,
@@ -90,11 +92,57 @@ reducer = ParametricUMAP(
 embedding = reducer.fit_transform(features)
 ```
 
-Additional examples using molecular dynamics datasets for alanine dipeptide, chignolin, and Trp-cage are available in the `examples/` directory.
+### Real-world examples on protein conformational dynamics
+
+Additional examples using molecular dynamics datasets for **alanine dipeptide**, **chignolin**, and **Trp-cage** are available in the `examples/` directory.
 
 To run the examples, install the additional dependencies:
 
 ```bash
 python -m pip install plotly mdtraj
 ```
+
+File tree:
+
+```
+examples/
+├── alanine dipeptide/
+│   ├── alanine dipeptide.pdb
+│   ├── parametric UMAP/
+│   ├── ParametricUMAP.ipynb
+│   ├── process.ipynb
+│   ├── processed data/
+│   ├── raw data/
+│   └── state label/
+│
+├── chignolin/
+│   ├── 2RVD.pdb
+│   ├── cluster structures/
+│   ├── conformation_pdb.ipynb
+│   ├── parametric UMAP/
+│   ├── ParametricUMAP.ipynb
+│   ├── process.ipynb
+│   ├── processed data/
+│   ├── raw data/
+│   └── RMSD/
+│
+└── trp-cage/
+		├──	trp_cage.pdb
+    ├── cluster structures/
+    ├── conformation_pdb.ipynb
+    ├── parametric UMAP/
+    ├── ParametricUMAP.ipynb
+    ├── process.ipynb
+    ├── processed data/
+    ├── raw data/
+    └── RMSD/
+```
+
+For each protein, we provide three notebooks: `process.ipynb`, `ParametricUMAP.ipynb`, and `conformation_pdb.ipynb`. 
+
+- `process.ipynb` processes the raw trajectory data stored in `raw data` and generates the `processed data` and `RMSD` outputs. For alanine dipeptide, it generates `state label` instead of `RMSD`. 
+
+- `ParametricUMAP.ipynb` applies parametric UMAP to the data in `processed data`, colors the resulting embedding using the corresponding `RMSD` values (`state label` for alanine dipeptide), and saves the outputs to `parametric UMAP`.
+
+- `conformation_pdb.ipynb` clusters the parametric UMAP embeddings and extracts several representative PDB structures from each cluster.
 
