@@ -3,7 +3,7 @@
   "dataset_id": "ALL3",
   "feature_file": "/root/examples/alanine dipeptide/processed data/alanine_dipeptide_dihedrals_sincos_ALL3.npy",
   "state_label_file": "/root/examples/alanine dipeptide/state label/alanine_dipeptide_ramachandran_labels_ALL3.npy",
-  "sample_count": 75000,
+  "sample_count": 37500,
   "input_dim": 4,
   "output_dim": 2,
   "activation": "Tanh",
@@ -53,11 +53,11 @@
   "torchscript_export_method": "script",
   "random_state": 42,
   "state_counts": {
-    "0": 19646,
-    "1": 29874,
-    "2": 5565,
-    "3": 17678,
-    "4": 150,
-    "5": 2087
+    "0": 9716,
+    "1": 15032,
+    "2": 2773,
+    "3": 8861,
+    "4": 78,
+    "5": 1040
   }
 }
