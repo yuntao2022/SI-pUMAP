@@ -65,12 +65,12 @@ reducer = ParametricUMAP(
   	dims=[input_dim],
     n_components=output_dim,
     metric="euclidean",
-		negative_sample_rate=1,
-    repulsion_strength=1.0,
-    # Parameters for the sampling trick (ref. Theory_of_Parametric_UMAP.pdf)
-  	n_epochs=500,
-    edge_samples_per_epoch=100_000,
-    edge_sample_with_replacement=True,
+    # Sampling parameters
+		negative_sample_rate=1,# typically do not require adjustment
+    repulsion_strength=0.001,# We suggest setting repulsion_strength to about S/W
+  	n_epochs=500,# typically do not require adjustment
+    edge_sample_with_replacement=True, # typically do not require adjustment
+    edge_samples_per_epoch=100_000,# decide the sample size of positive pairs / edge_samples_per_epoch * negative_sample_rate decides the sample size of negative pairs
     # PyTorch training parameters
   	batch_size=2048,
     training_epoch=100,
@@ -127,7 +127,7 @@ examples/
 │   └── RMSD/
 │
 └── trp-cage/
-	├──	trp_cage.pdb
+		├──	trp_cage.pdb
     ├── cluster structures/
     ├── conformation_pdb.ipynb
     ├── parametric UMAP/
