@@ -428,6 +428,20 @@ class ParametricUMAP(UMAP):
             encoder=self.encoder,
         ).to(self.device)
 
+        if all(
+            hasattr(self, name)
+            for name in (
+                "fuzzy_graph_positive_mass_",
+                "fuzzy_graph_complement_mass_",
+                "fuzzy_graph_ordered_pair_count_",
+            )
+        ):
+            self.parametric_model.set_fuzzy_graph_masses(
+                positive_mass=self.fuzzy_graph_positive_mass_,
+                complement_mass=self.fuzzy_graph_complement_mass_,
+                ordered_pair_count=self.fuzzy_graph_ordered_pair_count_,
+            )
+
         self.encoder = self.parametric_model.encoder
 
     def _build_optimizer(self):
@@ -516,9 +530,32 @@ class ParametricUMAP(UMAP):
             edge_sample_with_replacement=self.edge_sample_with_replacement,
         )
 
+        self.fuzzy_graph_positive_mass_ = float(
+            edge_loader.dataset.positive_mass
+        )
+        self.fuzzy_graph_complement_mass_ = float(
+            edge_loader.dataset.complement_mass
+        )
+        self.fuzzy_graph_ordered_pair_count_ = int(
+            edge_loader.dataset.ordered_pair_count
+        )
+
         self._log(f"Input shape: {X.shape}")
         self._log(f"Graph head size: {head.shape}, tail size: {tail.shape}")
         self._log(f"Sampled edge pairs per training epoch: {n_sampled_edges}")
+        fuzzy_graph_mass_ratio = (
+            self.fuzzy_graph_positive_mass_
+            / self.fuzzy_graph_complement_mass_
+            if self.fuzzy_graph_complement_mass_ != 0.0
+            else float("inf")
+        )
+        self._log(
+            "Fuzzy graph masses: "
+            f"S={self.fuzzy_graph_positive_mass_:.6g}, "
+            f"W={self.fuzzy_graph_complement_mass_:.6g}, "
+            f"N={self.fuzzy_graph_ordered_pair_count_}, "
+            f"S/W={fuzzy_graph_mass_ratio:.6g}"
+        )
         if self.edge_samples_per_epoch is not None:
             self._log(
                 "Fixed edge_samples_per_epoch is enabled: "
@@ -539,6 +576,12 @@ class ParametricUMAP(UMAP):
         else:
             self.parametric_model.to(self.device)
             self.encoder = self.parametric_model.encoder
+
+        self.parametric_model.set_fuzzy_graph_masses(
+            positive_mass=self.fuzzy_graph_positive_mass_,
+            complement_mass=self.fuzzy_graph_complement_mass_,
+            ordered_pair_count=self.fuzzy_graph_ordered_pair_count_,
+        )
 
         self._validate_encoder_with_sample(data_accessor)
         self.optimizer = self._build_optimizer()
@@ -564,6 +607,8 @@ class ParametricUMAP(UMAP):
                 edge_loader.dataset.set_epoch(epoch)
 
             total_loss = 0.0
+            total_positive_loss = 0.0
+            total_negative_loss = 0.0
             num_batches = 0
 
             for batch_data in edge_loader:
@@ -584,12 +629,23 @@ class ParametricUMAP(UMAP):
                 }
 
                 if int(self.negative_sample_rate) > 0:
+                    negative_anchor_indices = batch_data[
+                        "negative_anchor_indices"
+                    ].reshape(-1)
                     negative_indices = batch_data["negative_indices"].reshape(-1)
+
+                    negative_anchor_x = data_accessor.take(
+                        negative_anchor_indices,
+                        device=self.device,
+                        non_blocking=self.device.type == "cuda",
+                    )
                     negative_x = data_accessor.take(
                         negative_indices,
                         device=self.device,
                         non_blocking=self.device.type == "cuda",
                     )
+
+                    batch_inputs["negative_anchor_x"] = negative_anchor_x
                     batch_inputs["negative_x"] = negative_x
 
                 loss = self.parametric_model.compute_loss(batch_inputs)
@@ -611,9 +667,20 @@ class ParametricUMAP(UMAP):
                 self.optimizer.step()
 
                 total_loss += float(loss.detach().cpu())
+
+                if self.verbose:
+                    total_positive_loss += float(
+                        self.parametric_model.last_positive_loss_.cpu()
+                    )
+                    total_negative_loss += float(
+                        self.parametric_model.last_negative_loss_.cpu()
+                    )
+
                 num_batches += 1
 
             avg_loss = total_loss / max(1, num_batches)
+            avg_positive_loss = total_positive_loss / max(1, num_batches)
+            avg_negative_loss = total_negative_loss / max(1, num_batches)
             self.loss_history_.append(avg_loss)
 
             if scheduler is not None:
@@ -623,6 +690,8 @@ class ParametricUMAP(UMAP):
 
             self._log(
                 f"Epoch {epoch + 1}/{self.training_epoch} | "
+                f"positive_loss={avg_positive_loss:.6f} | "
+                f"negative_loss={avg_negative_loss:.6f} | "
                 f"avg_loss={avg_loss:.6f} | lr={current_lr:.8g}"
             )
 
@@ -834,14 +903,22 @@ class ParametricUMAP(UMAP):
 
 def get_graph_elements(graph_, n_epochs):
     """
-    Extract UMAP graph edges and convert edge weights into sampling counts.
+    Extract all off-diagonal fuzzy graph edges and positive sampling counts.
 
-    The graph is processed in sparse COO form without densifying. Filtering is
-    performed with boolean masks on the non-zero entries, which is cheaper than
-    mutating the sparse graph and calling eliminate_zeros on very large graphs.
+    The full sparse fuzzy graph B is preserved for Monte Carlo sampling:
+    positive pairs are sampled proportional to b_ij, while the complement
+    sampler uses the same sparse b_ij values to sample proportional to
+    1 - b_ij. No dense n x n matrix is constructed.
+
+    ``samples_per_edge`` controls only how many positive Monte Carlo draws are
+    made per training epoch. The actual positive-edge draw probabilities are
+    based on the fuzzy membership weights ``b_ij``.
     """
     if sp is None or not sp.issparse(graph_):
         raise TypeError("UMAP graph must be a scipy sparse matrix.")
+
+    if graph_.shape[0] != graph_.shape[1]:
+        raise ValueError("UMAP graph must be square.")
 
     if isinstance(n_epochs, (list, tuple, np.ndarray)):
         raise ValueError(
@@ -860,7 +937,8 @@ def get_graph_elements(graph_, n_epochs):
     if n_epochs <= 0:
         raise ValueError("n_epochs must be a positive integer.")
 
-    graph = graph_.tocoo(copy=False)
+    # Work on a sparse copy so sum_duplicates() cannot mutate self.graph_.
+    graph = graph_.tocoo(copy=True)
     graph.sum_duplicates()
 
     n_vertices = int(graph.shape[0])
@@ -868,46 +946,59 @@ def get_graph_elements(graph_, n_epochs):
     if graph.data.size == 0:
         raise ValueError("UMAP graph has no non-zero edges.")
 
-    data = np.asarray(graph.data, dtype=np.float32)
-    max_weight = float(data.max())
+    row = np.asarray(graph.row, dtype=np.int64)
+    col = np.asarray(graph.col, dtype=np.int64)
+    data = np.asarray(graph.data, dtype=np.float64)
 
-    if max_weight <= 0:
-        raise ValueError("UMAP graph contains no positive edge weights.")
+    finite_mask = np.isfinite(data)
+    if not np.all(finite_mask):
+        raise ValueError("UMAP graph contains non-finite fuzzy membership weights.")
 
-    threshold = max_weight / float(n_epochs)
-    valid_mask = data >= threshold
+    # The KL objective in this implementation is over ordered pairs i != j.
+    off_diagonal_mask = row != col
+    row = row[off_diagonal_mask]
+    col = col[off_diagonal_mask]
+    data = data[off_diagonal_mask]
 
-    if not np.any(valid_mask):
+    if data.size == 0:
+        raise ValueError("UMAP graph has no off-diagonal positive edges.")
+
+    # Fuzzy memberships should be in [0, 1]. Permit only tiny floating-point
+    # excursions and clamp those back into the valid interval.
+    tolerance = 1e-7
+    if np.any(data < -tolerance) or np.any(data > 1.0 + tolerance):
         raise ValueError(
-            "All graph edges were removed by the sampling threshold. "
-            "Try increasing n_epochs."
+            "UMAP fuzzy graph weights must lie in [0, 1] for "
+            "fuzzy-complement negative sampling."
         )
 
-    head = np.asarray(graph.row[valid_mask], dtype=np.int64)
-    tail = np.asarray(graph.col[valid_mask], dtype=np.int64)
-    weight = np.asarray(data[valid_mask], dtype=np.float32)
-    samples_per_edge = np.floor(n_epochs * weight).astype(np.int64)
+    data = np.clip(data, 0.0, 1.0)
+    positive_mask = data > 0.0
 
-    positive_mask = samples_per_edge > 0
+    head = np.asarray(row[positive_mask], dtype=np.int64)
+    tail = np.asarray(col[positive_mask], dtype=np.int64)
+    weight = np.asarray(data[positive_mask], dtype=np.float32)
 
-    head = head[positive_mask]
-    tail = tail[positive_mask]
-    weight = weight[positive_mask]
-    samples_per_edge = samples_per_edge[positive_mask]
+    if weight.size == 0:
+        raise ValueError("UMAP graph contains no positive off-diagonal weights.")
 
-    if samples_per_edge.size == 0 or int(samples_per_edge.sum()) == 0:
+    # This keeps the original epoch-size convention while retaining every
+    # positive fuzzy edge in the sampling distribution itself.
+    samples_per_edge = np.floor(n_epochs * weight.astype(np.float64)).astype(np.int64)
+
+    if int(samples_per_edge.sum()) <= 0:
         raise ValueError(
-            "No edges are available for training. "
+            "No positive samples are available for training. "
             "Try increasing n_epochs or checking the UMAP graph."
         )
 
-    filtered_graph = sp.coo_matrix(
+    fuzzy_graph = sp.coo_matrix(
         (weight, (head, tail)),
         shape=graph.shape,
         dtype=np.float32,
     )
 
-    return filtered_graph, samples_per_edge, head, tail, weight, n_vertices
+    return fuzzy_graph, samples_per_edge, head, tail, weight, n_vertices
 
 
 def prepare_encoder(encoder, n_components, dims):
@@ -936,16 +1027,27 @@ def prepare_encoder(encoder, n_components, dims):
 
 class UMAPEdgeDataset(torch.utils.data.IterableDataset):
     """
-    Lazily samples UMAP graph edge indices and all-dataset negative indices.
+    Lazily sample positive fuzzy edges and exact fuzzy-complement negatives.
 
-    This avoids materializing large arrays like:
-        np.repeat(head, samples_per_edge)
-        np.repeat(tail, samples_per_edge)
+    Positive pairs are drawn proportional to b_ij.
 
-    It also avoids storing the full input matrix inside worker processes. The
-    dataset yields row indices only; rows are fetched in the main training loop.
-    Positive edges are sampled with replacement, weighted by samples_per_edge.
-    Negative samples are drawn uniformly from all points in the dataset.
+    Each negative pair is drawn from
+
+        q_-(i, j) = (1 - b_ij) / W,   i != j,
+
+    with
+
+        W = sum_{i != j} (1 - b_ij).
+
+    The complement is never materialized. Instead, for every negative draw:
+
+    1. sample anchor i proportional to m_i = (n - 1) - sum_{j != i} b_ij;
+    2. propose j uniformly from all j != i;
+    3. accept with probability 1 - b_ij;
+    4. if rejected, resample j while keeping the same anchor i.
+
+    The dataset yields row indices only; input rows are fetched by the main
+    training loop. Negative anchors are independent of positive ``to_index``.
     """
 
     def __init__(
@@ -963,9 +1065,10 @@ class UMAPEdgeDataset(torch.utils.data.IterableDataset):
     ):
         super().__init__()
 
-        self.edges_to = np.asarray(edges_to, dtype=np.int64)
-        self.edges_from = np.asarray(edges_from, dtype=np.int64)
-        self.samples_per_edge = np.asarray(samples_per_edge, dtype=np.int64)
+        edges_to = np.asarray(edges_to, dtype=np.int64)
+        edges_from = np.asarray(edges_from, dtype=np.int64)
+        samples_per_edge = np.asarray(samples_per_edge, dtype=np.int64)
+
         self.n_vertices = int(n_vertices)
         self.negative_sample_rate = max(0, int(negative_sample_rate))
 
@@ -973,44 +1076,69 @@ class UMAPEdgeDataset(torch.utils.data.IterableDataset):
             raise ValueError("n_vertices must be positive.")
 
         if not (
-            len(self.edges_to)
-            == len(self.edges_from)
-            == len(self.samples_per_edge)
+            len(edges_to)
+            == len(edges_from)
+            == len(samples_per_edge)
         ):
             raise ValueError(
                 "edges_to, edges_from and samples_per_edge must have the same length."
             )
 
-        valid_mask = self.samples_per_edge > 0
+        if len(edges_to) == 0:
+            raise ValueError("No positive fuzzy edges are available.")
 
-        self.edges_to = self.edges_to[valid_mask]
-        self.edges_from = self.edges_from[valid_mask]
-        self.samples_per_edge = self.samples_per_edge[valid_mask]
-
-        if len(self.samples_per_edge) == 0:
-            raise ValueError("No positive edge samples are available.")
-
-        if self.edges_to.min() < 0 or self.edges_from.min() < 0:
+        if edges_to.min() < 0 or edges_from.min() < 0:
             raise ValueError("Graph edge indices must be non-negative.")
 
-        if self.edges_to.max() >= self.n_vertices or self.edges_from.max() >= self.n_vertices:
+        if edges_to.max() >= self.n_vertices or edges_from.max() >= self.n_vertices:
             raise ValueError("Graph edge indices exceed n_vertices.")
 
-        if edge_weight is None:
-            sampling_weight = self.samples_per_edge.astype(np.float64)
-        else:
-            sampling_weight = np.asarray(edge_weight, dtype=np.float64)
-
-        if len(sampling_weight) != len(self.edges_to):
-            raise ValueError("edge_weight must have the same length as edges.")
-
-        if np.any(sampling_weight < 0) or float(sampling_weight.sum()) <= 0.0:
+        if np.any(edges_to == edges_from):
             raise ValueError(
-                "edge sampling weights must be non-negative and sum to a "
-                "positive value."
+                "Self edges must be removed before constructing UMAPEdgeDataset."
             )
 
-        self.probabilities = sampling_weight / float(sampling_weight.sum())
+        if edge_weight is None:
+            fuzzy_weight = samples_per_edge.astype(np.float64)
+            if fuzzy_weight.size > 0 and float(fuzzy_weight.max()) > 1.0:
+                raise ValueError(
+                    "edge_weight with fuzzy memberships in [0, 1] is required "
+                    "for fuzzy-complement negative sampling."
+                )
+        else:
+            fuzzy_weight = np.asarray(edge_weight, dtype=np.float64)
+
+        if len(fuzzy_weight) != len(edges_to):
+            raise ValueError("edge_weight must have the same length as edges.")
+
+        if not np.all(np.isfinite(fuzzy_weight)):
+            raise ValueError("edge_weight contains non-finite values.")
+
+        tolerance = 1e-7
+        if np.any(fuzzy_weight < -tolerance) or np.any(fuzzy_weight > 1.0 + tolerance):
+            raise ValueError(
+                "Fuzzy graph edge weights must lie in [0, 1]."
+            )
+
+        fuzzy_weight = np.clip(fuzzy_weight, 0.0, 1.0)
+
+        positive_edge_mask = fuzzy_weight > 0.0
+
+        self.edges_to = edges_to[positive_edge_mask]
+        self.edges_from = edges_from[positive_edge_mask]
+        self.samples_per_edge = samples_per_edge[positive_edge_mask]
+        self.edge_weight = fuzzy_weight[positive_edge_mask]
+
+        if len(self.edges_to) == 0:
+            raise ValueError("No positive fuzzy edges are available.")
+
+        # Positive Monte Carlo sampling uses q_+(i,j) = b_ij / sum b.
+        self.positive_mass = float(self.edge_weight.sum(dtype=np.float64))
+
+        if self.positive_mass <= 0.0:
+            raise ValueError("Positive fuzzy graph mass must be positive.")
+
+        self.probabilities = self.edge_weight / self.positive_mass
         self.available_edges = int(len(self.edges_to))
         self.edge_sample_with_replacement = bool(edge_sample_with_replacement)
 
@@ -1019,21 +1147,125 @@ class UMAPEdgeDataset(torch.utils.data.IterableDataset):
         else:
             self.total_samples = int(edge_samples_per_epoch)
 
-            if self.total_samples <= 0:
-                raise ValueError("edge_samples_per_epoch must be positive.")
+        if self.total_samples <= 0:
+            raise ValueError("The number of positive samples per epoch must be positive.")
 
-            if (
-                not self.edge_sample_with_replacement
-                and self.total_samples > self.available_edges
-            ):
-                raise ValueError(
-                    "edge_samples_per_epoch cannot exceed the number of "
-                    "available edges when edge_sample_with_replacement=False."
-                )
+        if (
+            not self.edge_sample_with_replacement
+            and self.total_samples > self.available_edges
+        ):
+            raise ValueError(
+                "The number of positive samples per epoch cannot exceed the "
+                "number of available edges when edge_sample_with_replacement=False."
+            )
 
         self.random_state = random_state
         self.sample_buffer_size = max(1, int(sample_buffer_size))
         self.epoch = 0
+
+        # Ordered-pair fuzzy masses used by the unbiased normalized KL estimator.
+        self.ordered_pair_count = int(self.n_vertices * (self.n_vertices - 1))
+
+        if self.ordered_pair_count <= 0:
+            if self.negative_sample_rate > 0:
+                raise ValueError(
+                    "Fuzzy-complement negative sampling requires at least two vertices."
+                )
+            self.complement_mass = 0.0
+            self.complement_row_mass = np.zeros(self.n_vertices, dtype=np.float64)
+        else:
+            row_positive_mass = np.bincount(
+                self.edges_to,
+                weights=self.edge_weight,
+                minlength=self.n_vertices,
+            ).astype(np.float64, copy=False)
+
+            self.complement_row_mass = (
+                float(self.n_vertices - 1) - row_positive_mass
+            )
+
+            # Numerical noise near 0 is harmless; materially negative mass means
+            # the provided graph is not a valid fuzzy relation.
+            if np.any(self.complement_row_mass < -1e-6):
+                raise ValueError(
+                    "At least one fuzzy-graph row has off-diagonal mass greater "
+                    "than n_vertices - 1."
+                )
+
+            self.complement_row_mass = np.clip(
+                self.complement_row_mass,
+                0.0,
+                None,
+            )
+
+            # Compute W from the row masses; this is algebraically identical to
+            # n(n-1) - sum b_ij and matches the anchor distribution exactly.
+            complement_mass_formula = float(
+                self.ordered_pair_count - self.positive_mass
+            )
+            complement_mass_rows = float(
+                self.complement_row_mass.sum(dtype=np.float64)
+            )
+
+            mass_tolerance = max(
+                1e-6,
+                1e-8 * float(self.ordered_pair_count),
+            )
+            if (
+                complement_mass_formula < -mass_tolerance
+                or abs(complement_mass_rows - complement_mass_formula)
+                > mass_tolerance
+            ):
+                raise ValueError(
+                    "Inconsistent fuzzy complement mass; check graph weights."
+                )
+
+            self.complement_mass = max(0.0, complement_mass_rows)
+
+        # Sparse membership lookup for rejection probabilities. Encoding an
+        # ordered pair as i*n + j gives a compact O(nnz) lookup table.
+        pair_keys = (
+            self.edges_to.astype(np.int64, copy=False) * np.int64(self.n_vertices)
+            + self.edges_from.astype(np.int64, copy=False)
+        )
+        sort_order = np.argsort(pair_keys, kind="mergesort")
+        self._fuzzy_pair_keys = pair_keys[sort_order]
+        self._fuzzy_pair_weight = self.edge_weight[sort_order]
+
+        if len(self._fuzzy_pair_keys) > 1:
+            duplicate_mask = self._fuzzy_pair_keys[1:] == self._fuzzy_pair_keys[:-1]
+            if np.any(duplicate_mask):
+                raise ValueError(
+                    "Duplicate fuzzy graph edges are not supported. "
+                    "Call sum_duplicates() before constructing the dataset."
+                )
+
+        if self.negative_sample_rate > 0:
+            if self.complement_mass <= 0.0:
+                raise ValueError(
+                    "The fuzzy graph has zero complement mass, so negative "
+                    "sampling is undefined."
+                )
+
+            active_anchor_mask = self.complement_row_mass > 0.0
+            self._negative_anchor_values = np.flatnonzero(
+                active_anchor_mask
+            ).astype(np.int64)
+
+            anchor_mass = self.complement_row_mass[active_anchor_mask]
+
+            if len(self._negative_anchor_values) == 0:
+                raise ValueError("No anchors have positive complement mass.")
+
+            anchor_probabilities = anchor_mass / float(anchor_mass.sum())
+            self._negative_anchor_cdf = np.cumsum(
+                anchor_probabilities,
+                dtype=np.float64,
+            )
+            self._negative_anchor_cdf[-1] = 1.0
+        else:
+            self._negative_anchor_values = np.empty(0, dtype=np.int64)
+            self._negative_anchor_cdf = np.empty(0, dtype=np.float64)
 
     def set_epoch(self, epoch: int) -> None:
         self.epoch = int(epoch)
@@ -1052,6 +1284,120 @@ class UMAPEdgeDataset(torch.utils.data.IterableDataset):
         ) % (2**32)
 
         return np.random.default_rng(seed)
+
+    def _lookup_fuzzy_membership(
+        self,
+        anchor_indices: np.ndarray,
+        other_indices: np.ndarray,
+    ) -> np.ndarray:
+        """Return b_ij for vectorized ordered pairs using the sparse lookup."""
+        pair_keys = (
+            anchor_indices.astype(np.int64, copy=False) * np.int64(self.n_vertices)
+            + other_indices.astype(np.int64, copy=False)
+        )
+
+        positions = np.searchsorted(self._fuzzy_pair_keys, pair_keys)
+        membership = np.zeros(len(pair_keys), dtype=np.float64)
+
+        in_bounds = positions < len(self._fuzzy_pair_keys)
+        if np.any(in_bounds):
+            bounded_positions = positions[in_bounds]
+            matched = (
+                self._fuzzy_pair_keys[bounded_positions]
+                == pair_keys[in_bounds]
+            )
+
+            if np.any(matched):
+                result_positions = np.flatnonzero(in_bounds)[matched]
+                membership[result_positions] = self._fuzzy_pair_weight[
+                    bounded_positions[matched]
+                ]
+
+        return membership
+
+    def _sample_fuzzy_complement_pairs(
+        self,
+        rng: np.random.Generator,
+        size: int,
+    ):
+        """
+        Sample ``size`` iid ordered pairs from q_-(i,j)=(1-b_ij)/W.
+
+        The anchor is drawn once from m_i/W. Rejection sampling then resamples
+        only j, exactly matching the conditional distribution
+        (1-b_ij)/m_i within that anchor row.
+        """
+        size = int(size)
+
+        if size <= 0:
+            empty = np.empty(0, dtype=np.int64)
+            return empty, empty
+
+        if self.negative_sample_rate <= 0:
+            raise ValueError("Negative sampling requested with negative_sample_rate=0.")
+
+        anchor_uniform = rng.random(size)
+        anchor_positions = np.searchsorted(
+            self._negative_anchor_cdf,
+            anchor_uniform,
+            side="right",
+        )
+        negative_anchor_indices = self._negative_anchor_values[anchor_positions]
+
+        negative_indices = np.empty(size, dtype=np.int64)
+        pending = np.arange(size, dtype=np.int64)
+
+        while pending.size > 0:
+            anchors = negative_anchor_indices[pending]
+
+            # Uniformly sample j != i without rejection for the self-pair:
+            # draw r in {0,...,n-2}, then shift values >= i by one.
+            proposal = rng.integers(
+                low=0,
+                high=self.n_vertices - 1,
+                size=pending.size,
+                dtype=np.int64,
+            )
+            proposal = proposal + (proposal >= anchors)
+
+            membership = self._lookup_fuzzy_membership(anchors, proposal)
+            accept_probability = 1.0 - membership
+            accepted = rng.random(pending.size) < accept_probability
+
+            if np.any(accepted):
+                accepted_positions = pending[accepted]
+                negative_indices[accepted_positions] = proposal[accepted]
+
+            pending = pending[~accepted]
+
+        return negative_anchor_indices, negative_indices
+
+    def _sample_negative_chunk(
+        self,
+        rng: np.random.Generator,
+        chunk_size: int,
+    ):
+        if self.negative_sample_rate <= 0:
+            shape = (int(chunk_size), 0)
+            return (
+                np.empty(shape, dtype=np.int64),
+                np.empty(shape, dtype=np.int64),
+            )
+
+        negative_count = int(chunk_size) * self.negative_sample_rate
+
+        negative_anchor_indices, negative_indices = (
+            self._sample_fuzzy_complement_pairs(
+                rng,
+                negative_count,
+            )
+        )
+
+        shape = (int(chunk_size), self.negative_sample_rate)
+        return (
+            negative_anchor_indices.reshape(shape),
+            negative_indices.reshape(shape),
+        )
 
     def __iter__(self):
         worker_info = torch.utils.data.get_worker_info()
@@ -1086,23 +1432,15 @@ class UMAPEdgeDataset(torch.utils.data.IterableDataset):
                     p=self.probabilities,
                 )
 
-                if self.negative_sample_rate > 0:
-                    negative_indices = rng.integers(
-                        low=0,
-                        high=self.n_vertices,
-                        size=(chunk_size, self.negative_sample_rate),
-                        dtype=np.int64,
-                    )
-                else:
-                    negative_indices = np.empty((chunk_size, 0), dtype=np.int64)
+                negative_anchor_indices, negative_indices = (
+                    self._sample_negative_chunk(rng, chunk_size)
+                )
 
                 for offset, edge_idx in enumerate(edge_indices):
-                    idx_to = int(self.edges_to[edge_idx])
-                    idx_from = int(self.edges_from[edge_idx])
-
                     yield {
-                        "to_index": np.int64(idx_to),
-                        "from_index": np.int64(idx_from),
+                        "to_index": np.int64(self.edges_to[edge_idx]),
+                        "from_index": np.int64(self.edges_from[edge_idx]),
+                        "negative_anchor_indices": negative_anchor_indices[offset],
                         "negative_indices": negative_indices[offset],
                     }
 
@@ -1111,8 +1449,8 @@ class UMAPEdgeDataset(torch.utils.data.IterableDataset):
             return
 
         # For sampling without replacement, every worker constructs the same
-        # global weighted sample for this training epoch and then consumes only
-        # its own slice. This avoids duplicate positive edges across workers.
+        # global weighted positive-edge sample for the epoch and then consumes
+        # only its own slice. Negative pairs remain independent across workers.
         edge_rng = self._make_rng(worker_id=0)
         edge_indices_global = edge_rng.choice(
             len(self.edges_to),
@@ -1128,23 +1466,15 @@ class UMAPEdgeDataset(torch.utils.data.IterableDataset):
             chunk_size = min(count - position, self.sample_buffer_size)
             edge_indices = edge_indices_all[position : position + chunk_size]
 
-            if self.negative_sample_rate > 0:
-                negative_indices = rng.integers(
-                    low=0,
-                    high=self.n_vertices,
-                    size=(chunk_size, self.negative_sample_rate),
-                    dtype=np.int64,
-                )
-            else:
-                negative_indices = np.empty((chunk_size, 0), dtype=np.int64)
+            negative_anchor_indices, negative_indices = (
+                self._sample_negative_chunk(rng, chunk_size)
+            )
 
             for offset, edge_idx in enumerate(edge_indices):
-                idx_to = int(self.edges_to[edge_idx])
-                idx_from = int(self.edges_from[edge_idx])
-
                 yield {
-                    "to_index": np.int64(idx_to),
-                    "from_index": np.int64(idx_from),
+                    "to_index": np.int64(self.edges_to[edge_idx]),
+                    "from_index": np.int64(self.edges_from[edge_idx]),
+                    "negative_anchor_indices": negative_anchor_indices[offset],
                     "negative_indices": negative_indices[offset],
                 }
 
@@ -1357,9 +1687,52 @@ class UMAPModel(nn.Module):
         self.umap_loss_a = float(umap_loss_a)
         self.umap_loss_b = float(umap_loss_b)
 
+        # Filled from UMAPEdgeDataset before training. Keeping these as ordinary
+        # floats avoids unnecessary device transfers and keeps the estimator
+        # constants outside autograd.
+        self.positive_mass = None
+        self.complement_mass = None
+        self.ordered_pair_count = None
+
+        # Detached scalar components retained only for verbose logging.
+        self.last_positive_loss_ = None
+        self.last_negative_loss_ = None
+
+    def set_fuzzy_graph_masses(
+        self,
+        positive_mass: float,
+        complement_mass: float,
+        ordered_pair_count: int,
+    ) -> None:
+        """Set S=sum b_ij, W=sum(1-b_ij), and n(n-1)."""
+        positive_mass = float(positive_mass)
+        complement_mass = float(complement_mass)
+        ordered_pair_count = int(ordered_pair_count)
+
+        if ordered_pair_count <= 0:
+            raise ValueError("ordered_pair_count must be positive.")
+
+        if positive_mass < 0.0 or complement_mass < 0.0:
+            raise ValueError("Fuzzy graph masses must be non-negative.")
+
+        mass_error = abs(
+            (positive_mass + complement_mass) - float(ordered_pair_count)
+        )
+        mass_tolerance = max(1e-6, 1e-8 * float(ordered_pair_count))
+
+        if mass_error > mass_tolerance:
+            raise ValueError(
+                "positive_mass + complement_mass must equal ordered_pair_count."
+            )
+
+        self.positive_mass = positive_mass
+        self.complement_mass = complement_mass
+        self.ordered_pair_count = ordered_pair_count
+
     def forward(self, inputs):
         to_x = inputs["to_x"]
         from_x = inputs["from_x"]
+        negative_anchor_x = inputs.get("negative_anchor_x", None)
         negative_x = inputs.get("negative_x", None)
 
         batch_size = int(to_x.shape[0])
@@ -1368,12 +1741,25 @@ class UMAPModel(nn.Module):
         combined_parts = [to_x, from_x]
 
         if k > 0:
+            if negative_anchor_x is None:
+                raise ValueError(
+                    "negative_anchor_x must be supplied when "
+                    "negative_sample_rate > 0."
+                )
+
             if negative_x is None:
                 raise ValueError(
                     "negative_x must be supplied when negative_sample_rate > 0."
                 )
 
             expected_negative_rows = batch_size * k
+
+            if int(negative_anchor_x.shape[0]) != expected_negative_rows:
+                raise ValueError(
+                    f"negative_anchor_x has {int(negative_anchor_x.shape[0])} rows, "
+                    f"expected {expected_negative_rows} for batch_size={batch_size} "
+                    f"and negative_sample_rate={k}."
+                )
 
             if int(negative_x.shape[0]) != expected_negative_rows:
                 raise ValueError(
@@ -1382,7 +1768,7 @@ class UMAPModel(nn.Module):
                     f"negative_sample_rate={k}."
                 )
 
-            combined_parts.append(negative_x)
+            combined_parts.extend([negative_anchor_x, negative_x])
 
         combined_x = torch.cat(combined_parts, dim=0)
         combined_emb = self.encoder(combined_x)
@@ -1403,9 +1789,27 @@ class UMAPModel(nn.Module):
         }
 
         if k > 0:
-            embedding_neg = combined_emb[batch_size * 2 :]
-            embedding_neg = embedding_neg.reshape(batch_size, k, self.n_components)
-            result["embedding_neg"] = embedding_neg
+            negative_rows = batch_size * k
+            negative_anchor_start = batch_size * 2
+            negative_anchor_end = negative_anchor_start + negative_rows
+
+            embedding_negative_anchor = combined_emb[
+                negative_anchor_start:negative_anchor_end
+            ]
+            embedding_neg = combined_emb[negative_anchor_end:]
+
+            result["embedding_negative_anchor"] = (
+                embedding_negative_anchor.reshape(
+                    batch_size,
+                    k,
+                    self.n_components,
+                )
+            )
+            result["embedding_neg"] = embedding_neg.reshape(
+                batch_size,
+                k,
+                self.n_components,
+            )
 
         return result
 
@@ -1430,18 +1834,39 @@ class UMAPModel(nn.Module):
 
     def _umap_loss(self, y_pred):
         """
-        Binary cross-entropy form of UMAP's fuzzy set objective.
+        Unbiased Monte Carlo estimator of ordered-pair-normalized fuzzy KL/BCE.
 
-        Positive graph edges have target 1 and negative samples have target 0.
-        This expression is equivalent to:
-            -log(q_ij) for positive pairs
-            -log(1 - q_ij) for negative pairs
-        where q_ij is UMAP's low-dimensional membership probability.
+        Positive samples follow q_+(i,j)=b_ij/S, where
+            S = sum_{i != j} b_ij.
+
+        Negative samples follow q_-(i,j)=(1-b_ij)/W, where
+            W = sum_{i != j} (1-b_ij).
+
+        Therefore, for N=n(n-1),
+
+            L_bar+
+              = (S/N) E_{q+}[-log c_ij],
+
+            L_bar-
+              = (W/N) E_{q-}[-log(1-c_ij)].
+
+        The batch means below are unbiased estimators of these expectations.
+        ``repulsion_strength`` optionally rescales the negative term; at 1.0
+        the loss matches the ordered-pair-normalized fuzzy objective.
         """
+        if (
+            self.positive_mass is None
+            or self.complement_mass is None
+            or self.ordered_pair_count is None
+        ):
+            raise ValueError(
+                "Fuzzy graph masses are not initialized. "
+                "Call set_fuzzy_graph_masses() before compute_loss()."
+            )
+
         embedding_to = y_pred["embedding_to"]
         embedding_from = y_pred["embedding_from"]
 
-        batch_size = int(embedding_to.shape[0])
         k = max(0, int(self.negative_sample_rate))
         eps = torch.finfo(embedding_to.dtype).eps
 
@@ -1451,32 +1876,53 @@ class UMAPModel(nn.Module):
         )
 
         prob_pos = self._low_dim_probability(dist_squared_pos)
-        attraction_loss = -torch.log(torch.clamp(prob_pos, min=eps, max=1.0))
+        attraction_loss = -torch.log(
+            torch.clamp(prob_pos, min=eps, max=1.0)
+        )
+
+        positive_scale = self.positive_mass / float(self.ordered_pair_count)
+        positive_loss = attraction_loss.mean() * positive_scale
+        negative_loss = torch.zeros_like(positive_loss)
+        total_loss = positive_loss
 
         if k > 0:
+            if "embedding_negative_anchor" not in y_pred:
+                raise ValueError(
+                    "embedding_negative_anchor is required when "
+                    "negative_sample_rate > 0."
+                )
+
             if "embedding_neg" not in y_pred:
                 raise ValueError(
                     "embedding_neg is required when negative_sample_rate > 0."
                 )
 
+            embedding_negative_anchor = y_pred["embedding_negative_anchor"]
             embedding_neg = y_pred["embedding_neg"]
-            embedding_to_neg = embedding_to[:, None, :].expand(-1, k, -1)
 
             dist_squared_neg = torch.sum(
-                (embedding_to_neg - embedding_neg) ** 2,
+                (embedding_negative_anchor - embedding_neg) ** 2,
                 dim=2,
             )
 
             prob_neg = self._low_dim_probability(dist_squared_neg)
-            repellant_loss = (
-                -torch.log(torch.clamp(1.0 - prob_neg, min=eps, max=1.0))
-                * self.repulsion_strength
+            repellant_loss = -torch.log(
+                torch.clamp(1.0 - prob_neg, min=eps, max=1.0)
             )
 
-            total_loss = attraction_loss.sum() + repellant_loss.sum()
-            normalizer = batch_size * (1 + k)
-        else:
-            total_loss = attraction_loss.sum()
-            normalizer = batch_size
+            negative_scale = (
+                self.complement_mass / float(self.ordered_pair_count)
+            )
 
-        return total_loss / max(1, normalizer)
+            negative_loss = (
+                repellant_loss.mean()
+                * negative_scale
+                * self.repulsion_strength
+            )
+            total_loss = total_loss + negative_loss
+
+        self.last_positive_loss_ = positive_loss.detach()
+        self.last_negative_loss_ = negative_loss.detach()
+
+        return total_loss
+
