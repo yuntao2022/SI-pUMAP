@@ -30,7 +30,7 @@ cd Parametric_UMAP_PyTorch
 python -m pip install -e .
 ```
 
-### A minimal example
+### Quick Start
 
 ```python
 from umap_pytorch.parametric_umap_pytorch import ParametricUMAP
@@ -92,14 +92,14 @@ reducer = ParametricUMAP(
 embedding = reducer.fit_transform(features)
 ```
 
-### Real-world examples on protein conformational dynamics
+### Real-world examples on soft and condensed matter
 
-Additional examples using molecular dynamics datasets for **alanine dipeptide**, **chignolin**, and **Trp-cage** are available in the `examples/` directory.
+Additional examples using molecular dynamics datasets for **alanine dipeptide**, **chignolin**, **trp-cage** and **high-pressure ice** are available in the `examples/` directory.
 
 To run the examples, install the additional dependencies:
 
 ```bash
-python -m pip install plotly mdtraj
+python -m pip install plotly mdtraj pandas
 ```
 
 File tree:
@@ -126,8 +126,14 @@ examples/
 │   ├── raw data/
 │   └── RMSD/
 │
+├── ice/
+│   ├── ice_model/
+│   ├── lammps_simulation/
+│   ├── openmm_simulation/
+│   ├── parametric UMAP/
+│   └── ParametricUMAP.ipynb
+│
 └── trp-cage/
-		├──	trp_cage.pdb
     ├── cluster structures/
     ├── conformation_pdb.ipynb
     ├── parametric UMAP/
@@ -135,7 +141,8 @@ examples/
     ├── process.ipynb
     ├── processed data/
     ├── raw data/
-    └── RMSD/
+    ├── RMSD/
+    └── trp_cage.pdb
 ```
 
 For each protein, we provide three notebooks: `process.ipynb`, `ParametricUMAP.ipynb`, and `conformation_pdb.ipynb`. 
@@ -145,4 +152,6 @@ For each protein, we provide three notebooks: `process.ipynb`, `ParametricUMAP.i
 - `ParametricUMAP.ipynb` applies parametric UMAP to the data in `processed data`, colors the resulting embedding using the corresponding `RMSD` values (`state label` for alanine dipeptide), and saves the outputs to `parametric UMAP`.
 
 - `conformation_pdb.ipynb` clusters the parametric UMAP embeddings and extracts several representative PDB structures from each cluster.
+
+For the high-pressure ice, we provide one notebook `ParametricUMAP.ipynb`, applying parametric UMAP to the data in `openmm_simulation/results_npt`.
 
