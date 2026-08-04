@@ -68,7 +68,7 @@ reducer = ParametricUMAP(
     metric="euclidean",
   
     # Sampling parameters
-		negative_sample_rate=1,# typically do not require adjustment
+    negative_sample_rate=1,# typically do not require adjustment
     repulsion_strength=0.001,# We suggest setting repulsion_strength to about S/W
   	n_epochs=500,# typically do not require adjustment
     edge_sample_with_replacement=True, # typically do not require adjustment
@@ -154,7 +154,7 @@ examples/
 │   ├── hp35.pdb
 │   └── 2F4K.pdb
 │
-├── ice/
+└── ice/
     ├── ice_model/
     ├── lammps_simulation/
     ├── openmm_simulation/
