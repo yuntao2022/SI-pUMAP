@@ -4,7 +4,7 @@ A PyTorch implementation of Parametric UMAP for dimensionality reduction and man
 
 ### Requirements
 
-- Python 3.11–3.12
+> Python 3.11–3.12
 
 Dependencies:
 
@@ -59,18 +59,22 @@ custom_encoder = FNN(input_dim, output_dim)
 
 # Parametric UMAP
 reducer = ParametricUMAP(
+  
     # UMAP parameters
     n_neighbors=500,
     min_dist=0.8,
   	dims=[input_dim],
     n_components=output_dim,
     metric="euclidean",
+  
     # Sampling parameters
 		negative_sample_rate=1,# typically do not require adjustment
     repulsion_strength=0.001,# We suggest setting repulsion_strength to about S/W
   	n_epochs=500,# typically do not require adjustment
     edge_sample_with_replacement=True, # typically do not require adjustment
-    edge_samples_per_epoch=100_000,# decide the sample size of positive pairs / edge_samples_per_epoch * negative_sample_rate decides the sample size of negative pairs
+    edge_samples_per_epoch=100_000,# decide the sample size of positive pairs
+    # edge_samples_per_epoch * negative_sample_rate decides the sample size of negative pairs
+  
     # PyTorch training parameters
   	batch_size=2048,
     training_epoch=100,
@@ -82,6 +86,7 @@ reducer = ParametricUMAP(
     lr_scheduler_factor=0.5,
     lr_scheduler_patience=5,
     lr_scheduler_min_lr=1e-7,
+  
     # Device and performance parameters
     device=None,
     num_workers=0,
@@ -94,7 +99,7 @@ embedding = reducer.fit_transform(features)
 
 ### Real-world examples on soft and condensed matter
 
-Additional examples using molecular dynamics datasets for **alanine dipeptide**, **chignolin**, **trp-cage** and **high-pressure ice** are available in the `examples/` directory.
+Additional examples using molecular dynamics datasets for **alanine dipeptide**, **chignolin**, **trp-cage**, **villin headpiece**, and **high-pressure ice** are available in the `examples/` directory.
 
 To run the examples, install the additional dependencies:
 
@@ -126,23 +131,35 @@ examples/
 │   ├── raw data/
 │   └── RMSD/
 │
-├── ice/
-│   ├── ice_model/
-│   ├── lammps_simulation/
-│   ├── openmm_simulation/
+├── trp-cage/
+│   ├── cluster structures/
+│   ├── conformation_pdb.ipynb
 │   ├── parametric UMAP/
-│   └── ParametricUMAP.ipynb
+│   ├── ParametricUMAP.ipynb
+│   ├── process.ipynb
+│   ├── processed data/
+│   ├── raw data/
+│   ├── RMSD/
+│   └── trp_cage.pdb
 │
-└── trp-cage/
-    ├── cluster structures/
-    ├── conformation_pdb.ipynb
+├── villin headpiece/
+│   ├── cluster structures/
+│   ├── conformation_pdb.ipynb
+│   ├── parametric UMAP/
+│   ├── ParametricUMAP.ipynb
+│   ├── process.ipynb
+│   ├── processed data/
+│   ├── raw data/
+│   ├── RMSD/
+│   ├── hp35.pdb
+│   └── 2F4K.pdb
+│
+├── ice/
+    ├── ice_model/
+    ├── lammps_simulation/
+    ├── openmm_simulation/
     ├── parametric UMAP/
-    ├── ParametricUMAP.ipynb
-    ├── process.ipynb
-    ├── processed data/
-    ├── raw data/
-    ├── RMSD/
-    └── trp_cage.pdb
+    └── ParametricUMAP.ipynb
 ```
 
 For each protein, we provide three notebooks: `process.ipynb`, `ParametricUMAP.ipynb`, and `conformation_pdb.ipynb`. 
