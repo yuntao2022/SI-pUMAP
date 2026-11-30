@@ -1,0 +1,1870 @@
+{
+  "selected": {
+    "config": {
+      "name": "spectral_tanh_128_64_k80_gamma3e_minus4",
+      "hidden": [
+        128,
+        64
+      ],
+      "activation": "tanh",
+      "n_neighbors": 80,
+      "min_dist": 0.1,
+      "repulsion_strength": 0.0003,
+      "pretrain_umap": "spectral",
+      "training_epoch": 400
+    },
+    "parameters": {
+      "n_components": 1,
+      "metric": "euclidean",
+      "spread": 1.0,
+      "optimizer_lr": 0.001,
+      "training_epoch": 400,
+      "edge_samples_per_epoch": 10000,
+      "batch_size": 500,
+      "negative_sample_rate": 5,
+      "n_epochs": 200,
+      "use_lr_scheduler": false,
+      "gradient_clip_value": 4.0,
+      "device": "cpu",
+      "n_jobs": 1,
+      "num_workers": 0,
+      "edge_sample_with_replacement": true,
+      "sample_buffer_size": 8192,
+      "n_neighbors": 80,
+      "min_dist": 0.1,
+      "repulsion_strength": 0.0003,
+      "random_state": 42,
+      "dims": [
+        4
+      ]
+    },
+    "seed": 42,
+    "training": {
+      "silhouette": 0.8929639458656311,
+      "signed_interval_gap": 13.289772033691406,
+      "gap_over_max_phase_width": 2.537152133150029,
+      "strictly_separated": true,
+      "common_interval": [
+        3.0072600841522217,
+        8.24532699584961
+      ],
+      "rare_interval": [
+        -10.568961143493652,
+        -10.282511711120605
+      ],
+      "common_std": 1.6194815635681152,
+      "rare_std": 0.09136730432510376
+    },
+    "heldout": {
+      "silhouette": 0.8912173509597778,
+      "signed_interval_gap": 13.288824081420898,
+      "gap_over_max_phase_width": 2.5368836331054276,
+      "strictly_separated": true,
+      "common_interval": [
+        3.0072216987609863,
+        8.245469093322754
+      ],
+      "rare_interval": [
+        -10.56872272491455,
+        -10.28160285949707
+      ],
+      "common_std": 1.6531111001968384,
+      "rare_std": 0.07908102869987488
+    },
+    "trustworthiness_15": 0.8211617877857387,
+    "graph_components": 2,
+    "graph_cross_phase_edges": 0,
+    "graph_cross_phase_weight": 0.0,
+    "fitted_a": 1.5769434602928674,
+    "fitted_b": 0.8950608781050403,
+    "last_loss": 0.00025195960552082397,
+    "pretraining": {
+      "target": "built-in UMAP spectral_layout, scaled by 10 (no UMAP SGD)",
+      "UMAP_n_epochs": 0,
+      "optimizer": "Adam",
+      "lr": 0.002,
+      "epochs": 1000,
+      "full_batch_size": 1000,
+      "final_mse": 0.1209229975938797,
+      "uses_phase_labels": false
+    },
+    "seconds": 48.957478541000455,
+    "run_directory": "runs/spectral_tanh_128_64_k80_gamma3e_minus4_seed42"
+  },
+  "candidates": [
+    {
+      "config": {
+        "name": "tanh_64_32_k15",
+        "hidden": [
+          64,
+          32
+        ],
+        "activation": "tanh",
+        "n_neighbors": 15,
+        "min_dist": 0.1,
+        "repulsion_strength": 1.0
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 150,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 15,
+        "min_dist": 0.1,
+        "repulsion_strength": 1.0,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.02867121994495392,
+        "signed_interval_gap": -22.37343406677246,
+        "gap_over_max_phase_width": -0.9562571947816785,
+        "strictly_separated": false,
+        "common_interval": [
+          -12.294656753540039,
+          11.102222442626953
+        ],
+        "rare_interval": [
+          -13.143452644348145,
+          10.078777313232422
+        ],
+        "common_std": 8.67025089263916,
+        "rare_std": 8.903246879577637
+      },
+      "heldout": {
+        "silhouette": 0.015772663056850433,
+        "signed_interval_gap": -22.377307891845703,
+        "gap_over_max_phase_width": -0.9564225310364494,
+        "strictly_separated": false,
+        "common_interval": [
+          -12.294756889343262,
+          11.102128982543945
+        ],
+        "rare_interval": [
+          -13.143550872802734,
+          10.082551956176758
+        ],
+        "common_std": 8.524642944335938,
+        "rare_std": 8.774765968322754
+      },
+      "trustworthiness_15": 0.7602913681337428,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.23046351447701455,
+      "seconds": 13.475645624999743,
+      "run_directory": "runs/tanh_64_32_k15_seed42"
+    },
+    {
+      "config": {
+        "name": "tanh_64_64_k30",
+        "hidden": [
+          64,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 30,
+        "min_dist": 0.1,
+        "repulsion_strength": 1.0
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 150,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 30,
+        "min_dist": 0.1,
+        "repulsion_strength": 1.0,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.039079148322343826,
+        "signed_interval_gap": -13.493612289428711,
+        "gap_over_max_phase_width": -0.5320516783319548,
+        "strictly_separated": false,
+        "common_interval": [
+          -15.942941665649414,
+          9.418526649475098
+        ],
+        "rare_interval": [
+          -4.0750861167907715,
+          14.178110122680664
+        ],
+        "common_std": 9.361068725585938,
+        "rare_std": 6.3452277183532715
+      },
+      "heldout": {
+        "silhouette": 0.08328495919704437,
+        "signed_interval_gap": -13.49526309967041,
+        "gap_over_max_phase_width": -0.5321198510570756,
+        "strictly_separated": false,
+        "common_interval": [
+          -15.943098068237305,
+          9.418224334716797
+        ],
+        "rare_interval": [
+          -4.077038764953613,
+          14.17859172821045
+        ],
+        "common_std": 9.31214714050293,
+        "rare_std": 6.488783836364746
+      },
+      "trustworthiness_15": 0.7394146707608324,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.1938021257519722,
+      "seconds": 11.57560354099951,
+      "run_directory": "runs/tanh_64_64_k30_seed42"
+    },
+    {
+      "config": {
+        "name": "tanh_128_64_k15",
+        "hidden": [
+          128,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 15,
+        "min_dist": 0.01,
+        "repulsion_strength": 1.0
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 150,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 15,
+        "min_dist": 0.01,
+        "repulsion_strength": 1.0,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.3070746064186096,
+        "signed_interval_gap": 1.8929815292358398,
+        "gap_over_max_phase_width": 0.07007379559499931,
+        "strictly_separated": true,
+        "common_interval": [
+          -14.394475936889648,
+          12.619637489318848
+        ],
+        "rare_interval": [
+          14.512619018554688,
+          18.879539489746094
+        ],
+        "common_std": 9.824746131896973,
+        "rare_std": 1.5433582067489624
+      },
+      "heldout": {
+        "silhouette": 0.3208618760108948,
+        "signed_interval_gap": 1.8948602676391602,
+        "gap_over_max_phase_width": 0.07014379777737674,
+        "strictly_separated": true,
+        "common_interval": [
+          -14.394281387329102,
+          12.619658470153809
+        ],
+        "rare_interval": [
+          14.514518737792969,
+          18.87959098815918
+        ],
+        "common_std": 9.545740127563477,
+        "rare_std": 1.532616376876831
+      },
+      "trustworthiness_15": 0.8262908222449676,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.8956058663977156,
+      "fitted_b": 0.800637843967512,
+      "last_loss": 0.15813145488500596,
+      "seconds": 15.191744416000802,
+      "run_directory": "runs/tanh_128_64_k15_seed42"
+    },
+    {
+      "config": {
+        "name": "tanh_128_64_32_k30",
+        "hidden": [
+          128,
+          64,
+          32
+        ],
+        "activation": "tanh",
+        "n_neighbors": 30,
+        "min_dist": 0.1,
+        "repulsion_strength": 1.0
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 150,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 30,
+        "min_dist": 0.1,
+        "repulsion_strength": 1.0,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.0632835105061531,
+        "signed_interval_gap": -12.381537437438965,
+        "gap_over_max_phase_width": -0.5328975495628617,
+        "strictly_separated": false,
+        "common_interval": [
+          -10.033214569091797,
+          13.201151847839355
+        ],
+        "rare_interval": [
+          -13.979755401611328,
+          2.348322629928589
+        ],
+        "common_std": 8.287665367126465,
+        "rare_std": 5.917392730712891
+      },
+      "heldout": {
+        "silhouette": 0.12315324693918228,
+        "signed_interval_gap": -12.390636444091797,
+        "gap_over_max_phase_width": -0.5332847026195734,
+        "strictly_separated": false,
+        "common_interval": [
+          -10.033323287963867,
+          13.201239585876465
+        ],
+        "rare_interval": [
+          -13.980552673339844,
+          2.3573126792907715
+        ],
+        "common_std": 8.471942901611328,
+        "rare_std": 6.1328887939453125
+      },
+      "trustworthiness_15": 0.8092111224837939,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.24338808208703994,
+      "seconds": 17.33906754199961,
+      "run_directory": "runs/tanh_128_64_32_k30_seed42"
+    },
+    {
+      "config": {
+        "name": "relu_64_64_k15",
+        "hidden": [
+          64,
+          64
+        ],
+        "activation": "relu",
+        "n_neighbors": 15,
+        "min_dist": 0.1,
+        "repulsion_strength": 1.0
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 150,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 15,
+        "min_dist": 0.1,
+        "repulsion_strength": 1.0,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.13649289309978485,
+        "signed_interval_gap": -23.16870880126953,
+        "gap_over_max_phase_width": -0.6454679052431199,
+        "strictly_separated": false,
+        "common_interval": [
+          -24.41093635559082,
+          11.483502388000488
+        ],
+        "rare_interval": [
+          -33.36671829223633,
+          -1.2422274351119995
+        ],
+        "common_std": 12.203289031982422,
+        "rare_std": 11.785796165466309
+      },
+      "heldout": {
+        "silhouette": 0.03794670104980469,
+        "signed_interval_gap": -23.18280792236328,
+        "gap_over_max_phase_width": -0.6458530117675265,
+        "strictly_separated": false,
+        "common_interval": [
+          -24.411462783813477,
+          11.483406066894531
+        ],
+        "rare_interval": [
+          -33.38296127319336,
+          -1.2286558151245117
+        ],
+        "common_std": 12.436065673828125,
+        "rare_std": 11.267969131469727
+      },
+      "trustworthiness_15": 0.7417551006482429,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.11953864954411983,
+      "seconds": 9.652593875000093,
+      "run_directory": "runs/relu_64_64_k15_seed42"
+    },
+    {
+      "config": {
+        "name": "tanh_128_64_k30_gamma003",
+        "hidden": [
+          128,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 30,
+        "min_dist": 0.5,
+        "repulsion_strength": 0.03
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 150,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 30,
+        "min_dist": 0.5,
+        "repulsion_strength": 0.03,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.02241162583231926,
+        "signed_interval_gap": -20.161602020263672,
+        "gap_over_max_phase_width": -0.48290512232333477,
+        "strictly_separated": false,
+        "common_interval": [
+          -20.50116729736328,
+          21.249483108520508
+        ],
+        "rare_interval": [
+          1.0878809690475464,
+          23.147686004638672
+        ],
+        "common_std": 13.189878463745117,
+        "rare_std": 7.349728584289551
+      },
+      "heldout": {
+        "silhouette": 0.05335623025894165,
+        "signed_interval_gap": -20.17496109008789,
+        "gap_over_max_phase_width": -0.4832218720291135,
+        "strictly_separated": false,
+        "common_interval": [
+          -20.5014705657959,
+          21.24945640563965
+        ],
+        "rare_interval": [
+          1.0744960308074951,
+          23.148326873779297
+        ],
+        "common_std": 12.624720573425293,
+        "rare_std": 7.288808345794678
+      },
+      "trustworthiness_15": 0.7419068577277379,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 0.5830300207571723,
+      "fitted_b": 1.3341669921303172,
+      "last_loss": 0.0055366662796586755,
+      "seconds": 17.024000084000363,
+      "run_directory": "runs/tanh_128_64_k30_gamma003_seed42"
+    },
+    {
+      "config": {
+        "name": "pretrained_tanh_128_64_k15",
+        "hidden": [
+          128,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 15,
+        "min_dist": 0.1,
+        "repulsion_strength": 1.0,
+        "pretrain_umap": true
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 150,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 15,
+        "min_dist": 0.1,
+        "repulsion_strength": 1.0,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.3245203197002411,
+        "signed_interval_gap": -6.495811462402344,
+        "gap_over_max_phase_width": -0.16591880799915815,
+        "strictly_separated": false,
+        "common_interval": [
+          -18.224082946777344,
+          20.926462173461914
+        ],
+        "rare_interval": [
+          -20.32562255859375,
+          -11.728271484375
+        ],
+        "common_std": 12.963812828063965,
+        "rare_std": 2.3491241931915283
+      },
+      "heldout": {
+        "silhouette": 0.34269481897354126,
+        "signed_interval_gap": -6.590570449829102,
+        "gap_over_max_phase_width": -0.16833814943433995,
+        "strictly_separated": false,
+        "common_interval": [
+          -18.22408676147461,
+          20.92669677734375
+        ],
+        "rare_interval": [
+          -20.327211380004883,
+          -11.633516311645508
+        ],
+        "common_std": 12.616974830627441,
+        "rare_std": 2.6720471382141113
+      },
+      "trustworthiness_15": 0.8389901057659501,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.1693084418773651,
+      "pretraining": {
+        "target": "unsupervised one-dimensional UMAP; raw coordinates",
+        "UMAP_n_epochs": 300,
+        "optimizer": "Adam",
+        "lr": 0.002,
+        "epochs": 1000,
+        "full_batch_size": 1000,
+        "final_mse": 138.14857482910156,
+        "uses_phase_labels": false
+      },
+      "seconds": 19.068244709000282,
+      "run_directory": "runs/pretrained_tanh_128_64_k15_seed42"
+    },
+    {
+      "config": {
+        "name": "pretrained_tanh_128_64_k30_gamma003",
+        "hidden": [
+          128,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 30,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.03,
+        "pretrain_umap": true
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 150,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 30,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.03,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.6352924704551697,
+        "signed_interval_gap": 2.208031177520752,
+        "gap_over_max_phase_width": 0.09892276491889856,
+        "strictly_separated": true,
+        "common_interval": [
+          -3.389376640319824,
+          18.931381225585938
+        ],
+        "rare_interval": [
+          -18.381149291992188,
+          -5.597407817840576
+        ],
+        "common_std": 6.590552806854248,
+        "rare_std": 3.6326467990875244
+      },
+      "heldout": {
+        "silhouette": 0.6188890337944031,
+        "signed_interval_gap": 2.228395938873291,
+        "gap_over_max_phase_width": 0.09983395632645067,
+        "strictly_separated": true,
+        "common_interval": [
+          -3.3897547721862793,
+          18.93126678466797
+        ],
+        "rare_interval": [
+          -18.392440795898438,
+          -5.61815071105957
+        ],
+        "common_std": 6.700869083404541,
+        "rare_std": 4.223312854766846
+      },
+      "trustworthiness_15": 0.9692874786762197,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.007362336269579828,
+      "pretraining": {
+        "target": "unsupervised one-dimensional UMAP; raw coordinates",
+        "UMAP_n_epochs": 300,
+        "optimizer": "Adam",
+        "lr": 0.002,
+        "epochs": 1000,
+        "full_batch_size": 1000,
+        "final_mse": 128.41587829589844,
+        "uses_phase_labels": false
+      },
+      "seconds": 17.188932125000065,
+      "run_directory": "runs/pretrained_tanh_128_64_k30_gamma003_seed42"
+    },
+    {
+      "config": {
+        "name": "tanh_128_64_k80_gamma003",
+        "hidden": [
+          128,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 80,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.03,
+        "training_epoch": 400
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 400,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 80,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.03,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.3729361295700073,
+        "signed_interval_gap": 1.4796876907348633,
+        "gap_over_max_phase_width": 0.050084470223084286,
+        "strictly_separated": true,
+        "common_interval": [
+          -18.814741134643555,
+          10.729101181030273
+        ],
+        "rare_interval": [
+          12.208788871765137,
+          21.48198890686035
+        ],
+        "common_std": 10.1285400390625,
+        "rare_std": 3.609867811203003
+      },
+      "heldout": {
+        "silhouette": 0.434530109167099,
+        "signed_interval_gap": 1.4803438186645508,
+        "gap_over_max_phase_width": 0.050106523567855187,
+        "strictly_separated": true,
+        "common_interval": [
+          -18.814971923828125,
+          10.728962898254395
+        ],
+        "rare_interval": [
+          12.209306716918945,
+          21.482088088989258
+        ],
+        "common_std": 9.72720718383789,
+        "rare_std": 3.245392084121704
+      },
+      "trustworthiness_15": 0.8661942681678608,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.006139878788962961,
+      "pretraining": null,
+      "seconds": 43.996204540999315,
+      "run_directory": "runs/tanh_128_64_k80_gamma003_seed42"
+    },
+    {
+      "config": {
+        "name": "pretrained_tanh_128_64_k80_gamma003",
+        "hidden": [
+          128,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 80,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.03,
+        "pretrain_umap": true,
+        "training_epoch": 400
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 400,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 80,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.03,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.3388438820838928,
+        "signed_interval_gap": -10.585611343383789,
+        "gap_over_max_phase_width": -0.23906888079382163,
+        "strictly_separated": false,
+        "common_interval": [
+          -12.982090950012207,
+          31.296409606933594
+        ],
+        "rare_interval": [
+          -23.95561981201172,
+          -2.3964791297912598
+        ],
+        "common_std": 14.55467414855957,
+        "rare_std": 6.552136421203613
+      },
+      "heldout": {
+        "silhouette": 0.40335574746131897,
+        "signed_interval_gap": -10.730171203613281,
+        "gap_over_max_phase_width": -0.24232222718149232,
+        "strictly_separated": false,
+        "common_interval": [
+          -12.984164237976074,
+          31.296424865722656
+        ],
+        "rare_interval": [
+          -23.933795928955078,
+          -2.2539925575256348
+        ],
+        "common_std": 14.025392532348633,
+        "rare_std": 5.4075188636779785
+      },
+      "trustworthiness_15": 0.9337183896281133,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.00538747706450522,
+      "pretraining": {
+        "target": "unsupervised one-dimensional UMAP; raw coordinates",
+        "UMAP_n_epochs": 300,
+        "optimizer": "Adam",
+        "lr": 0.002,
+        "epochs": 1000,
+        "full_batch_size": 1000,
+        "final_mse": 10.002646446228027,
+        "uses_phase_labels": false
+      },
+      "seconds": 46.09111075000146,
+      "run_directory": "runs/pretrained_tanh_128_64_k80_gamma003_seed42"
+    },
+    {
+      "config": {
+        "name": "pretrained_tanh_64_32_k50_gamma003",
+        "hidden": [
+          64,
+          32
+        ],
+        "activation": "tanh",
+        "n_neighbors": 50,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.03,
+        "pretrain_umap": true,
+        "training_epoch": 400
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 400,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 50,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.03,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.3101230561733246,
+        "signed_interval_gap": -7.312485694885254,
+        "gap_over_max_phase_width": -0.18411926808882412,
+        "strictly_separated": false,
+        "common_interval": [
+          -13.343343734741211,
+          26.3726806640625
+        ],
+        "rare_interval": [
+          -17.99911117553711,
+          -6.030858039855957
+        ],
+        "common_std": 11.753284454345703,
+        "rare_std": 4.484792709350586
+      },
+      "heldout": {
+        "silhouette": 0.32507264614105225,
+        "signed_interval_gap": -7.320659637451172,
+        "gap_over_max_phase_width": -0.18432042165354137,
+        "strictly_separated": false,
+        "common_interval": [
+          -13.343840599060059,
+          26.373188018798828
+        ],
+        "rare_interval": [
+          -18.06694793701172,
+          -6.023180961608887
+        ],
+        "common_std": 11.700879096984863,
+        "rare_std": 4.4406328201293945
+      },
+      "trustworthiness_15": 0.886097714090754,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.006244980660267174,
+      "pretraining": {
+        "target": "unsupervised one-dimensional UMAP; raw coordinates",
+        "UMAP_n_epochs": 300,
+        "optimizer": "Adam",
+        "lr": 0.002,
+        "epochs": 1000,
+        "full_batch_size": 1000,
+        "final_mse": 16.84173583984375,
+        "uses_phase_labels": false
+      },
+      "seconds": 32.34160304099896,
+      "run_directory": "runs/pretrained_tanh_64_32_k50_gamma003_seed42"
+    },
+    {
+      "config": {
+        "name": "pretrained_tanh_128_64_k80_gamma01",
+        "hidden": [
+          128,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 80,
+        "min_dist": 0.5,
+        "repulsion_strength": 0.1,
+        "pretrain_umap": true,
+        "training_epoch": 400
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 400,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 80,
+        "min_dist": 0.5,
+        "repulsion_strength": 0.1,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.026403358206152916,
+        "signed_interval_gap": -20.488704681396484,
+        "gap_over_max_phase_width": -0.2969028191387272,
+        "strictly_separated": false,
+        "common_interval": [
+          -29.071630477905273,
+          39.93648910522461
+        ],
+        "rare_interval": [
+          -23.4213924407959,
+          -8.582926750183105
+        ],
+        "common_std": 22.20303726196289,
+        "rare_std": 4.913063049316406
+      },
+      "heldout": {
+        "silhouette": 0.068358413875103,
+        "signed_interval_gap": -20.47836685180664,
+        "gap_over_max_phase_width": -0.29674658283903954,
+        "strictly_separated": false,
+        "common_interval": [
+          -29.072450637817383,
+          39.937164306640625
+        ],
+        "rare_interval": [
+          -23.42124366760254,
+          -8.594084739685059
+        ],
+        "common_std": 22.869184494018555,
+        "rare_std": 4.638180255889893
+      },
+      "trustworthiness_15": 0.8812661890139883,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 0.5830300207571723,
+      "fitted_b": 1.3341669921303172,
+      "last_loss": 0.011569000454619527,
+      "pretraining": {
+        "target": "unsupervised one-dimensional UMAP; raw coordinates",
+        "UMAP_n_epochs": 300,
+        "optimizer": "Adam",
+        "lr": 0.002,
+        "epochs": 1000,
+        "full_batch_size": 1000,
+        "final_mse": 73.87940979003906,
+        "uses_phase_labels": false
+      },
+      "seconds": 52.1111255830001,
+      "run_directory": "runs/pretrained_tanh_128_64_k80_gamma01_seed42"
+    },
+    {
+      "config": {
+        "name": "spectral_tanh_128_64_k30_gamma003",
+        "hidden": [
+          128,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 30,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.03,
+        "pretrain_umap": "spectral",
+        "training_epoch": 400
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 400,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 30,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.03,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.5905864834785461,
+        "signed_interval_gap": 14.882792472839355,
+        "gap_over_max_phase_width": 0.372671160319577,
+        "strictly_separated": true,
+        "common_interval": [
+          -11.393397331237793,
+          28.54205894470215
+        ],
+        "rare_interval": [
+          -29.920339584350586,
+          -26.27618980407715
+        ],
+        "common_std": 12.264397621154785,
+        "rare_std": 1.247605800628662
+      },
+      "heldout": {
+        "silhouette": 0.5676549673080444,
+        "signed_interval_gap": 14.879448890686035,
+        "gap_over_max_phase_width": 0.37258480201480304,
+        "strictly_separated": true,
+        "common_interval": [
+          -11.39336109161377,
+          28.542377471923828
+        ],
+        "rare_interval": [
+          -29.920196533203125,
+          -26.272809982299805
+        ],
+        "common_std": 12.780904769897461,
+        "rare_std": 1.1890877485275269
+      },
+      "trustworthiness_15": 0.8110980552712385,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.003893033880740404,
+      "pretraining": {
+        "target": "built-in UMAP spectral_layout, scaled by 10 (no UMAP SGD)",
+        "UMAP_n_epochs": 0,
+        "optimizer": "Adam",
+        "lr": 0.002,
+        "epochs": 1000,
+        "full_batch_size": 1000,
+        "final_mse": 0.23111598193645477,
+        "uses_phase_labels": false
+      },
+      "seconds": 53.05226924999988,
+      "run_directory": "runs/spectral_tanh_128_64_k30_gamma003_seed42"
+    },
+    {
+      "config": {
+        "name": "spectral_tanh_128_64_k80_gamma003",
+        "hidden": [
+          128,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 80,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.03,
+        "pretrain_umap": "spectral",
+        "training_epoch": 400
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 400,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 80,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.03,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.5867919921875,
+        "signed_interval_gap": 12.183012962341309,
+        "gap_over_max_phase_width": 0.370092516647017,
+        "strictly_separated": true,
+        "common_interval": [
+          -6.307360649108887,
+          26.61147117614746
+        ],
+        "rare_interval": [
+          -24.666330337524414,
+          -18.490373611450195
+        ],
+        "common_std": 11.32433795928955,
+        "rare_std": 1.8070920705795288
+      },
+      "heldout": {
+        "silhouette": 0.5841346383094788,
+        "signed_interval_gap": 12.202726364135742,
+        "gap_over_max_phase_width": 0.37069132247326747,
+        "strictly_separated": true,
+        "common_interval": [
+          -6.307333469390869,
+          26.611501693725586
+        ],
+        "rare_interval": [
+          -24.668428421020508,
+          -18.510059356689453
+        ],
+        "common_std": 11.705294609069824,
+        "rare_std": 1.4771729707717896
+      },
+      "trustworthiness_15": 0.8521178437393381,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.006022069999016821,
+      "pretraining": {
+        "target": "built-in UMAP spectral_layout, scaled by 10 (no UMAP SGD)",
+        "UMAP_n_epochs": 0,
+        "optimizer": "Adam",
+        "lr": 0.002,
+        "epochs": 1000,
+        "full_batch_size": 1000,
+        "final_mse": 0.1209229975938797,
+        "uses_phase_labels": false
+      },
+      "seconds": 44.428190416998405,
+      "run_directory": "runs/spectral_tanh_128_64_k80_gamma003_seed42"
+    },
+    {
+      "config": {
+        "name": "spectral_tanh_128_64_k30_gamma0003",
+        "hidden": [
+          128,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 30,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.003,
+        "pretrain_umap": "spectral",
+        "training_epoch": 400
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 400,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 30,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.003,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.6377884149551392,
+        "signed_interval_gap": 7.558277130126953,
+        "gap_over_max_phase_width": 0.46690420055589527,
+        "strictly_separated": true,
+        "common_interval": [
+          -11.95522689819336,
+          4.232841491699219
+        ],
+        "rare_interval": [
+          -21.19112777709961,
+          -19.513504028320312
+        ],
+        "common_std": 5.212850093841553,
+        "rare_std": 0.5686380863189697
+      },
+      "heldout": {
+        "silhouette": 0.6050984859466553,
+        "signed_interval_gap": 7.556211471557617,
+        "gap_over_max_phase_width": 0.4667687322537427,
+        "strictly_separated": true,
+        "common_interval": [
+          -11.955389022827148,
+          4.23295259475708
+        ],
+        "rare_interval": [
+          -21.19040298461914,
+          -19.511600494384766
+        ],
+        "common_std": 5.544012069702148,
+        "rare_std": 0.5137147903442383
+      },
+      "trustworthiness_15": 0.8190583418628454,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.001000224650488235,
+      "pretraining": {
+        "target": "built-in UMAP spectral_layout, scaled by 10 (no UMAP SGD)",
+        "UMAP_n_epochs": 0,
+        "optimizer": "Adam",
+        "lr": 0.002,
+        "epochs": 1000,
+        "full_batch_size": 1000,
+        "final_mse": 0.23111598193645477,
+        "uses_phase_labels": false
+      },
+      "seconds": 42.86431612500019,
+      "run_directory": "runs/spectral_tanh_128_64_k30_gamma0003_seed42"
+    },
+    {
+      "config": {
+        "name": "spectral_tanh_128_64_k80_gamma0003",
+        "hidden": [
+          128,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 80,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.003,
+        "pretrain_umap": "spectral",
+        "training_epoch": 400
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 400,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 80,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.003,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.8496955633163452,
+        "signed_interval_gap": 17.995466232299805,
+        "gap_over_max_phase_width": 1.7677851063821814,
+        "strictly_separated": true,
+        "common_interval": [
+          5.036081790924072,
+          15.215750694274902
+        ],
+        "rare_interval": [
+          -14.057686805725098,
+          -12.959383964538574
+        ],
+        "common_std": 3.333747148513794,
+        "rare_std": 0.3576681911945343
+      },
+      "heldout": {
+        "silhouette": 0.8514159917831421,
+        "signed_interval_gap": 17.993549346923828,
+        "gap_over_max_phase_width": 1.7674512542581828,
+        "strictly_separated": true,
+        "common_interval": [
+          5.035243988037109,
+          15.215750694274902
+        ],
+        "rare_interval": [
+          -14.057458877563477,
+          -12.958304405212402
+        ],
+        "common_std": 3.2902586460113525,
+        "rare_std": 0.35963425040245056
+      },
+      "trustworthiness_15": 0.903371272603207,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.0013199960929341614,
+      "pretraining": {
+        "target": "built-in UMAP spectral_layout, scaled by 10 (no UMAP SGD)",
+        "UMAP_n_epochs": 0,
+        "optimizer": "Adam",
+        "lr": 0.002,
+        "epochs": 1000,
+        "full_batch_size": 1000,
+        "final_mse": 0.1209229975938797,
+        "uses_phase_labels": false
+      },
+      "seconds": 43.383406417000515,
+      "run_directory": "runs/spectral_tanh_128_64_k80_gamma0003_seed42"
+    },
+    {
+      "config": {
+        "name": "spectral_tanh_128_64_k30_gamma3e_minus4",
+        "hidden": [
+          128,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 30,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.0003,
+        "pretrain_umap": "spectral",
+        "training_epoch": 400
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 400,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 30,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.0003,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.8798558712005615,
+        "signed_interval_gap": 13.507223129272461,
+        "gap_over_max_phase_width": 2.13784236915322,
+        "strictly_separated": true,
+        "common_interval": [
+          3.242191791534424,
+          9.560348510742188
+        ],
+        "rare_interval": [
+          -10.87826156616211,
+          -10.265031814575195
+        ],
+        "common_std": 1.9326462745666504,
+        "rare_std": 0.2161550670862198
+      },
+      "heldout": {
+        "silhouette": 0.8827195763587952,
+        "signed_interval_gap": 13.506562232971191,
+        "gap_over_max_phase_width": 2.137579829137384,
+        "strictly_separated": true,
+        "common_interval": [
+          3.241727113723755,
+          9.56035041809082
+        ],
+        "rare_interval": [
+          -10.87938117980957,
+          -10.264835357666016
+        ],
+        "common_std": 1.901713490486145,
+        "rare_std": 0.20827801525592804
+      },
+      "trustworthiness_15": 0.9008992152848857,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.00022995306935627013,
+      "pretraining": {
+        "target": "built-in UMAP spectral_layout, scaled by 10 (no UMAP SGD)",
+        "UMAP_n_epochs": 0,
+        "optimizer": "Adam",
+        "lr": 0.002,
+        "epochs": 1000,
+        "full_batch_size": 1000,
+        "final_mse": 0.23111598193645477,
+        "uses_phase_labels": false
+      },
+      "seconds": 56.18621383299978,
+      "run_directory": "runs/spectral_tanh_128_64_k30_gamma3e_minus4_seed42"
+    },
+    {
+      "config": {
+        "name": "spectral_tanh_128_64_k80_gamma3e_minus4",
+        "hidden": [
+          128,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 80,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.0003,
+        "pretrain_umap": "spectral",
+        "training_epoch": 400
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 400,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 80,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.0003,
+        "random_state": 42,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 42,
+      "training": {
+        "silhouette": 0.8929639458656311,
+        "signed_interval_gap": 13.289772033691406,
+        "gap_over_max_phase_width": 2.537152133150029,
+        "strictly_separated": true,
+        "common_interval": [
+          3.0072600841522217,
+          8.24532699584961
+        ],
+        "rare_interval": [
+          -10.568961143493652,
+          -10.282511711120605
+        ],
+        "common_std": 1.6194815635681152,
+        "rare_std": 0.09136730432510376
+      },
+      "heldout": {
+        "silhouette": 0.8912173509597778,
+        "signed_interval_gap": 13.288824081420898,
+        "gap_over_max_phase_width": 2.5368836331054276,
+        "strictly_separated": true,
+        "common_interval": [
+          3.0072216987609863,
+          8.245469093322754
+        ],
+        "rare_interval": [
+          -10.56872272491455,
+          -10.28160285949707
+        ],
+        "common_std": 1.6531111001968384,
+        "rare_std": 0.07908102869987488
+      },
+      "trustworthiness_15": 0.8211617877857387,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.00025195960552082397,
+      "pretraining": {
+        "target": "built-in UMAP spectral_layout, scaled by 10 (no UMAP SGD)",
+        "UMAP_n_epochs": 0,
+        "optimizer": "Adam",
+        "lr": 0.002,
+        "epochs": 1000,
+        "full_batch_size": 1000,
+        "final_mse": 0.1209229975938797,
+        "uses_phase_labels": false
+      },
+      "seconds": 48.957478541000455,
+      "run_directory": "runs/spectral_tanh_128_64_k80_gamma3e_minus4_seed42"
+    }
+  ],
+  "robustness": [
+    {
+      "config": {
+        "name": "spectral_tanh_128_64_k80_gamma3e_minus4",
+        "hidden": [
+          128,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 80,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.0003,
+        "pretrain_umap": "spectral",
+        "training_epoch": 400
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 400,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 80,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.0003,
+        "random_state": 43,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 43,
+      "training": {
+        "silhouette": 0.8820512294769287,
+        "signed_interval_gap": 12.130806922912598,
+        "gap_over_max_phase_width": 2.289742991325038,
+        "strictly_separated": true,
+        "common_interval": [
+          2.2277488708496094,
+          7.525639057159424
+        ],
+        "rare_interval": [
+          -10.184060096740723,
+          -9.903058052062988
+        ],
+        "common_std": 1.657748818397522,
+        "rare_std": 0.0972735732793808
+      },
+      "heldout": {
+        "silhouette": 0.8848240375518799,
+        "signed_interval_gap": 12.1307954788208,
+        "gap_over_max_phase_width": 2.289750105216393,
+        "strictly_separated": true,
+        "common_interval": [
+          2.227745771408081,
+          7.525614261627197
+        ],
+        "rare_interval": [
+          -10.184062004089355,
+          -9.90304946899414
+        ],
+        "common_std": 1.6288286447525024,
+        "rare_std": 0.08881264179944992
+      },
+      "trustworthiness_15": 0.834284680996247,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.00025332113946205934,
+      "pretraining": {
+        "target": "built-in UMAP spectral_layout, scaled by 10 (no UMAP SGD)",
+        "UMAP_n_epochs": 0,
+        "optimizer": "Adam",
+        "lr": 0.002,
+        "epochs": 1000,
+        "full_batch_size": 1000,
+        "final_mse": 0.11450035125017166,
+        "uses_phase_labels": false
+      },
+      "seconds": 46.9070743329994,
+      "run_directory": "runs/spectral_tanh_128_64_k80_gamma3e_minus4_seed43"
+    },
+    {
+      "config": {
+        "name": "spectral_tanh_128_64_k80_gamma3e_minus4",
+        "hidden": [
+          128,
+          64
+        ],
+        "activation": "tanh",
+        "n_neighbors": 80,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.0003,
+        "pretrain_umap": "spectral",
+        "training_epoch": 400
+      },
+      "parameters": {
+        "n_components": 1,
+        "metric": "euclidean",
+        "spread": 1.0,
+        "optimizer_lr": 0.001,
+        "training_epoch": 400,
+        "edge_samples_per_epoch": 10000,
+        "batch_size": 500,
+        "negative_sample_rate": 5,
+        "n_epochs": 200,
+        "use_lr_scheduler": false,
+        "gradient_clip_value": 4.0,
+        "device": "cpu",
+        "n_jobs": 1,
+        "num_workers": 0,
+        "edge_sample_with_replacement": true,
+        "sample_buffer_size": 8192,
+        "n_neighbors": 80,
+        "min_dist": 0.1,
+        "repulsion_strength": 0.0003,
+        "random_state": 44,
+        "dims": [
+          4
+        ]
+      },
+      "seed": 44,
+      "training": {
+        "silhouette": 0.9101656675338745,
+        "signed_interval_gap": 16.642656326293945,
+        "gap_over_max_phase_width": 3.1948833066240074,
+        "strictly_separated": true,
+        "common_interval": [
+          5.6845173835754395,
+          10.8936767578125
+        ],
+        "rare_interval": [
+          -11.242362976074219,
+          -10.958139419555664
+        ],
+        "common_std": 1.659241795539856,
+        "rare_std": 0.0901828482747078
+      },
+      "heldout": {
+        "silhouette": 0.9144467711448669,
+        "signed_interval_gap": 16.64261245727539,
+        "gap_over_max_phase_width": 3.194825168846478,
+        "strictly_separated": true,
+        "common_interval": [
+          5.684507846832275,
+          10.89374828338623
+        ],
+        "rare_interval": [
+          -11.24287223815918,
+          -10.958105087280273
+        ],
+        "common_std": 1.587051510810852,
+        "rare_std": 0.08637755364179611
+      },
+      "trustworthiness_15": 0.8140053224155578,
+      "graph_components": 2,
+      "graph_cross_phase_edges": 0,
+      "graph_cross_phase_weight": 0.0,
+      "fitted_a": 1.5769434602928674,
+      "fitted_b": 0.8950608781050403,
+      "last_loss": 0.00024941487790783865,
+      "pretraining": {
+        "target": "built-in UMAP spectral_layout, scaled by 10 (no UMAP SGD)",
+        "UMAP_n_epochs": 0,
+        "optimizer": "Adam",
+        "lr": 0.002,
+        "epochs": 1000,
+        "full_batch_size": 1000,
+        "final_mse": 0.10825110226869583,
+        "uses_phase_labels": false
+      },
+      "seconds": 43.74102758300069,
+      "run_directory": "runs/spectral_tanh_128_64_k80_gamma3e_minus4_seed44"
+    }
+  ],
+  "selection_rule": "full separation on training and validation; then max min signed gap / max phase width; then min silhouette; then trustworthiness",
+  "training_uses_phase_labels": false,
+  "selection_uses_phase_labels": true,
+  "input_scaling": "none; original four coordinates, including the constant zero coordinate",
+  "sample_sha256": "7cc795f77d39f8c0c4d9f1e031841c541336f344751f986a9301ab8474c464d1",
+  "source_file": "/Users/lusmac/PycharmProjects/UMAP_dev/UMAP_cleaned copy/umap_pytorch_old/parametric_umap_pytorch.py",
+  "source_sha256": "b3e57d386610bc0c959731422ed1efcc940eb4a33e5aaaeb6b8e7a19c9292777",
+  "versions": {
+    "python": "3.11.14 (main, Oct 21 2025, 18:27:30) [Clang 20.1.8 ]",
+    "torch": "2.10.0",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "sklearn": "1.7.2",
+    "platform": "macOS-27.0.1-arm64-arm-64bit"
+  }
+}

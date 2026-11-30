@@ -1,0 +1,37 @@
+{
+  "n_neighbors": 10,
+  "min_dist": 0.1,
+  "gradient_batch_size": 4096,
+  "learning_rate": 0.001,
+  "ae_hidden_layers": [
+    [
+      256,
+      32
+    ],
+    [
+      1024,
+      256,
+      64
+    ]
+  ],
+  "ae_epochs": 1000,
+  "ae_min_epochs": 200,
+  "ae_patience": 150,
+  "pca_warmup_epochs": 200,
+  "encoder_hidden_layers": [
+    1024,
+    256,
+    64
+  ],
+  "teacher_epochs": 500,
+  "pretrain_epochs": 500,
+  "refinement": {
+    "epochs": 300,
+    "learning_rate": 0.001,
+    "batch_size": 4096,
+    "positive_samples_per_epoch": 30000,
+    "negative_rate": 30,
+    "repulsion_strength": 0.0001,
+    "monitor_negative_pairs": 262144
+  }
+}

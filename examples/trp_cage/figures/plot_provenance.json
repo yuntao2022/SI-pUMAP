@@ -1,0 +1,361 @@
+{
+  "n_frames": 1044000,
+  "frame_stride": 1,
+  "all_frames_in_all_five_panels": true,
+  "font": "Times New Roman",
+  "font_file": "/System/Library/Fonts/Supplemental/Times New Roman.ttf",
+  "figure_size_mm": [
+    304,
+    169
+  ],
+  "axes_bounds": [
+    [
+      0.0699671052631579,
+      0.6026627218934911,
+      0.25470394736842106,
+      0.3113254437869823
+    ],
+    [
+      0.4781907894736842,
+      0.6026627218934911,
+      0.2680592105263158,
+      0.3113254437869823
+    ],
+    [
+      0.0699671052631579,
+      0.09349112426035504,
+      0.23562499999999997,
+      0.3421775147928994
+    ],
+    [
+      0.39904605263157894,
+      0.09349112426035504,
+      0.23562499999999997,
+      0.3421775147928994
+    ],
+    [
+      0.728125,
+      0.09349112426035504,
+      0.23562499999999997,
+      0.3421775147928994
+    ],
+    [
+      0.3361184210526316,
+      0.6026627218934911,
+      0.010493421052631579,
+      0.3113254437869823
+    ]
+  ],
+  "added_top_panel_gap_mm": 11,
+  "added_row_gap_mm": 11,
+  "axis_labels": [
+    "CV1",
+    "CV2"
+  ],
+  "axis_label_size_pt": 17,
+  "tick_label_size_pt": 15,
+  "axis_line_width_pt": 1.1,
+  "visible_panel_spines": [
+    "bottom",
+    "left"
+  ],
+  "panel_title_size_pt": 20,
+  "source_coordinates": {
+    "SI-pUMAP": "data/embeddings/si_pumap_all_frames_2d.npy",
+    "PCA": "data/embeddings/pca_all_frames_2d.npy",
+    "Autoencoder": "data/embeddings/autoencoder_all_frames_2d.npy",
+    "Deep-TICA": "data/embeddings/deep_tica_all_frames_2d.npy"
+  },
+  "angle_intervals": {
+    "phi_2_deg": [
+      -125.0,
+      5.0
+    ],
+    "psi_11_deg": [
+      -90.0,
+      30.0
+    ],
+    "psi_12_deg": [
+      -75.0,
+      45.0
+    ]
+  },
+  "category_colors": {
+    "R1": "#3B5BA9",
+    "R2": "#E69F00",
+    "R3": "#3C9D73",
+    "R4": "#A05CAB",
+    "R5": "#DA5966",
+    "R6": "#55A5CF",
+    "R7": "#8B663E",
+    "R8": "#A6AFBA"
+  },
+  "displayed_state_names": {
+    "R1": "A",
+    "R2": "B",
+    "R3": "C",
+    "R4": "D",
+    "R5": "E",
+    "R6": "F",
+    "R7": "G",
+    "R8": "H"
+  },
+  "displayed_folded_states": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayed_unfolded_states": [
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "arrow_origins": {
+    "A": {
+      "global_frame": 403314,
+      "source_dcd": "2JOF-0-protein-040.dcd",
+      "local_frame": 3314,
+      "pdb_file": "R1_representative.pdb",
+      "si_pumap": [
+        17.971604674484595,
+        -2.471125945620861
+      ],
+      "figure_coordinates": [
+        0.5281970508346947,
+        0.6710727667862862
+      ],
+      "distance_to_centroid": 0.0042095835571155,
+      "original_distance_to_centroid": 0.4765181726395492,
+      "target_figure_coordinates": [
+        0.8149342105263159,
+        0.7615976331360945
+      ]
+    },
+    "B": {
+      "global_frame": 110005,
+      "source_dcd": "2JOF-0-protein-011.dcd",
+      "local_frame": 5,
+      "pdb_file": "R2_representative.pdb",
+      "si_pumap": [
+        19.563252388315767,
+        0.9006248913455943
+      ],
+      "figure_coordinates": [
+        0.5534888571724642,
+        0.7624668142590154
+      ],
+      "distance_to_centroid": 0.9499336095371532,
+      "original_distance_to_centroid": 1.5386550643086605,
+      "target_figure_coordinates": [
+        0.8149342105263159,
+        0.8859408284023668
+      ]
+    },
+    "C": {
+      "global_frame": 726419,
+      "source_dcd": "2JOF-0-protein-072.dcd",
+      "local_frame": 6419,
+      "pdb_file": "R3_representative.pdb",
+      "si_pumap": [
+        19.94699962380088,
+        2.5291423084327533
+      ],
+      "figure_coordinates": [
+        0.5595867271208222,
+        0.8066091027388302
+      ],
+      "distance_to_centroid": 1.0637878392613789,
+      "original_distance_to_centroid": 2.0108723753585203,
+      "target_figure_coordinates": [
+        0.8149342105263159,
+        0.8444930966469428
+      ]
+    },
+    "D": {
+      "global_frame": 703157,
+      "source_dcd": "2JOF-0-protein-070.dcd",
+      "local_frame": 3157,
+      "pdb_file": "R4_representative.pdb",
+      "si_pumap": [
+        21.637089125201594,
+        -0.04070461328525543
+      ],
+      "figure_coordinates": [
+        0.5864428058821419,
+        0.7369513127900175
+      ],
+      "distance_to_centroid": 0.0256213561679,
+      "original_distance_to_centroid": 0.6942919059523405,
+      "target_figure_coordinates": [
+        0.8149342105263159,
+        0.8030453648915189
+      ]
+    },
+    "E": {
+      "global_frame": 189904,
+      "source_dcd": "2JOF-0-protein-018.dcd",
+      "local_frame": 9904,
+      "pdb_file": "R5_representative.pdb",
+      "si_pumap": [
+        23.73773414282664,
+        -0.8020857690312998
+      ],
+      "figure_coordinates": [
+        0.6198227470013288,
+        0.7163134576050534
+      ],
+      "distance_to_centroid": 0.0128286161396635,
+      "original_distance_to_centroid": 1.955039337109953,
+      "target_figure_coordinates": [
+        0.8149342105263159,
+        0.5596568047337278
+      ]
+    },
+    "F": {
+      "global_frame": 775002,
+      "source_dcd": "2JOF-0-protein-077.dcd",
+      "local_frame": 5002,
+      "pdb_file": "R6_representative.pdb",
+      "si_pumap": [
+        24.73632918314622,
+        3.0830976667844188
+      ],
+      "figure_coordinates": [
+        0.6356907510515636,
+        0.8216245130603457
+      ],
+      "distance_to_centroid": 0.0018210771196053,
+      "original_distance_to_centroid": 2.2615373924526363,
+      "target_figure_coordinates": [
+        0.8149342105263159,
+        0.6624970414201183
+      ]
+    },
+    "G": {
+      "global_frame": 858104,
+      "source_dcd": "2JOF-0-protein-085.dcd",
+      "local_frame": 8104,
+      "pdb_file": "R7_representative.pdb",
+      "si_pumap": [
+        26.893779493494304,
+        -2.001326906534733
+      ],
+      "figure_coordinates": [
+        0.669973346979366,
+        0.6838070516599308
+      ],
+      "distance_to_centroid": 0.6532216356425686,
+      "original_distance_to_centroid": 0.7761981178735852,
+      "target_figure_coordinates": [
+        0.8149342105263159,
+        0.5939368836291913
+      ]
+    },
+    "H": {
+      "global_frame": 427818,
+      "source_dcd": "2JOF-0-protein-042.dcd",
+      "local_frame": 7818,
+      "pdb_file": "R8_representative.pdb",
+      "si_pumap": [
+        27.246061063492153,
+        0.7762363874769599
+      ],
+      "figure_coordinates": [
+        0.6755712171407878,
+        0.7590951627410581
+      ],
+      "distance_to_centroid": 0.0023710287510973,
+      "original_distance_to_centroid": 3.3170482239638557,
+      "target_figure_coordinates": [
+        0.8149342105263159,
+        0.6282169625246549
+      ]
+    }
+  },
+  "representative_selection": "Nearest to the SI-pUMAP state centroid in the denser half by 200th-neighbor radius",
+  "state_d_snapshot_filter": {
+    "minimum_smooth_native_contact_fraction": 0.9,
+    "minimum_dssp_h_count_residues_2_to_8": 6,
+    "selected_smooth_native_contact_fraction": 0.9097702503204346,
+    "selected_dssp_h_count_residues_2_to_8": 6
+  },
+  "folded": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "unfolded": [
+    "R5",
+    "R6",
+    "R7",
+    "R8"
+  ],
+  "category_counts": [
+    79030,
+    49760,
+    15892,
+    47690,
+    71688,
+    152064,
+    95578,
+    532298
+  ],
+  "q_range": [
+    1.4738859910323754e-08,
+    0.9999975562095642
+  ],
+  "q_validation_saved_subset_frames": 34800,
+  "q_validation_max_absolute_error": 2.980194091506405e-08,
+  "q_definition": "native_contacts.json",
+  "snapshot_display_crops": {
+    "folded": [
+      361,
+      314,
+      1551,
+      1251
+    ],
+    "unfolded": [
+      526,
+      400,
+      1821,
+      1527
+    ]
+  },
+  "scatter_dpi": 600,
+  "point_area_pt2": 0.12,
+  "face_alpha": 0.88,
+  "draw_order_seed": 20261104,
+  "model_training_or_inference_repeated": false,
+  "sources_sha256": {
+    "states/state_labels.npz": "ad6f4ef33a39935fe0bed75c7c9208c0daba650e495e83b54944d9e15675f714",
+    "states/assign_states.py": "e3a9d3bbff1955c82b9e8c35128d3becefc82c2681a5f6c73bbfc1d45227ea38",
+    "data/native_contact_fraction.npy": "944cbb969cc0c7369f438699e65e8107b88232980928f3011e9de0e7021f2da7",
+    "trp_cage.pdb": "964f70c8d548ebbdce1751677ae8477c1cbac398715ed32a636b62a5bfbedae0",
+    "data/native_contact_reference.json": "fe2590e4b90030aabe92ff26391ece012b436ebd77cc0a97476950fc5348bc1e",
+    "data/native_contact_validation.csv.gz": "df69ba7c9aaf235d7507f59170e10d47cb38f8c34dcffbd79ff30245609db80f",
+    "structures/representatives_manifest.csv": "fc7a4743b2f031265da7026b78657e6bdf828aa582aac571fe968faeb75705bc",
+    "data/embeddings/si_pumap_all_frames_2d.npy": "574100d1cccc2f33e3f03009851e598e2547bd9a768d31c753092aa828d62287",
+    "data/embeddings/pca_all_frames_2d.npy": "399ea9f055a3e483bfba4f211210a914b1081cc46e1a1c0566154bb992a4beee",
+    "data/embeddings/autoencoder_all_frames_2d.npy": "174daa1835869bd9bba2c3eddac99fe55a7c64f19a7b751fe8288328007a4495",
+    "data/embeddings/deep_tica_all_frames_2d.npy": "c73c932314922c38949cb977e87188f419906105aeb45234d362579e2d6ec752",
+    "structures/R1_representative.pdb": "2e8d13b67d9cf22e278aeb211f68ef868fa4e5a0b5577029ba4094673f21bf50",
+    "structures/R2_representative.pdb": "8de7b979fbb503a8f3a842463caec47d64d4b80ef884926ebd317e70b11c603e",
+    "structures/R3_representative.pdb": "7598afa2b565f8829b8df7d405798762281f36107744ac5f04187174f6b1a75c",
+    "structures/R4_representative.pdb": "63cacbdbd694e6cd89452dc5c9a25903f30c201197dbe7d20722717c01acb182",
+    "structures/R5_representative.pdb": "01203efd7a93a3ea90453ef9795731198b243309fde98da0de15493c74bd4f7f",
+    "structures/R6_representative.pdb": "044264813d238ae45680dd7cb385873ae95a1b9ef3b1aae8a17c1ccdd7a73fc5",
+    "structures/R7_representative.pdb": "765e0078d6df6d984e8bcebf5183fd20a790d1bbacdc27fd9e147251b51f96ab",
+    "structures/R8_representative.pdb": "afa859e075aa5964409af2172799f594d74ce66a5370b2eb13d66a7f0ad328cc",
+    "structures/folded_states.png": "8a20355b3e53e9b70890d77be3a6591aab3b4475f4461e41549dfe68ea775973",
+    "structures/unfolded_states.png": "3d7c92c46550f84184b377a47fc29b95189d9cb00d88ac3f7c0c0f393b0d1bc0"
+  },
+  "software": {
+    "python": "3.11.14",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8",
+    "mdtraj": "1.11.1.post2"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "parameters": {
+    "m": 1,
+    "omega0": 0.0,
+    "A1": 1.0,
+    "p": 0.1,
+    "n": 1000,
+    "seed": 20261023
+  },
+  "phase_counts": {
+    "omega_pi": 900,
+    "omega_zero": 100
+  },
+  "sampling": "fixed mixture counts; independent uniform angles within each phase",
+  "population_mean": [
+    -0.8,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "population_covariance": [
+    [
+      0.36000000000000004,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.5,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.5
+    ]
+  ],
+  "population_minimum_mse": {
+    "pca_affine_linear_autoencoder": 0.8600000000000001,
+    "fourier_basis_autoencoder": 0.36000000000000015
+  },
+  "pca": "one-dimensional population optimum; z=cos(theta); not empirical fitted PCA",
+  "autoencoder": "one-dimensional integer-angle encoder / Fourier-decoder class of the SM",
+  "paraumap": {
+    "kind": "trained neural embedding from si_pumap",
+    "run_directory": "runs/spectral_tanh_128_64_k80_gamma3e_minus4_seed42",
+    "architecture": {
+      "name": "spectral_tanh_128_64_k80_gamma3e_minus4",
+      "hidden": [
+        128,
+        64
+      ],
+      "activation": "tanh",
+      "n_neighbors": 80,
+      "min_dist": 0.1,
+      "repulsion_strength": 0.0003,
+      "pretrain_umap": "spectral",
+      "training_epoch": 400
+    },
+    "parameters": {
+      "n_components": 1,
+      "metric": "euclidean",
+      "spread": 1.0,
+      "optimizer_lr": 0.001,
+      "training_epoch": 400,
+      "edge_samples_per_epoch": 10000,
+      "batch_size": 500,
+      "negative_sample_rate": 5,
+      "n_epochs": 200,
+      "use_lr_scheduler": false,
+      "gradient_clip_value": 4.0,
+      "device": "cpu",
+      "n_jobs": 1,
+      "num_workers": 0,
+      "edge_sample_with_replacement": true,
+      "sample_buffer_size": 8192,
+      "n_neighbors": 80,
+      "min_dist": 0.1,
+      "repulsion_strength": 0.0003,
+      "random_state": 42,
+      "dims": [
+        4
+      ]
+    },
+    "pretraining": {
+      "target": "built-in UMAP spectral_layout, scaled by 10 (no UMAP SGD)",
+      "UMAP_n_epochs": 0,
+      "optimizer": "Adam",
+      "lr": 0.002,
+      "epochs": 1000,
+      "full_batch_size": 1000,
+      "final_mse": 0.1209229975938797,
+      "uses_phase_labels": false
+    },
+    "uses_phase_labels_for_training": false,
+    "uses_phase_labels_for_model_selection": true,
+    "coordinate_postprocessing": "none",
+    "source_sha256": "b3e57d386610bc0c959731422ed1efcc940eb4a33e5aaaeb6b8e7a19c9292777"
+  },
+  "vertical_jitter": "display only; shared across strips; excluded from saved latent coordinates",
+  "font": "Times New Roman",
+  "font_path": "/System/Library/Fonts/Supplemental/Times New Roman.ttf",
+  "phase_colors": {
+    "0": "#0072B2",
+    "1": "#D55E00"
+  },
+  "pdf_dpi": 600,
+  "export_formats": [
+    "pdf"
+  ],
+  "versions": {
+    "python": "3.11.14",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "outputs": [
+    "panel_a_dataset.pdf",
+    "panel_b_pca_global_minimizer.pdf",
+    "panel_c_fourier_autoencoder_global_minimizer.pdf",
+    "panel_d_si_pumap.pdf"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "config": {
+    "name": "spectral_tanh_128_64_k80_gamma3e_minus4",
+    "hidden": [
+      128,
+      64
+    ],
+    "activation": "tanh",
+    "n_neighbors": 80,
+    "min_dist": 0.1,
+    "repulsion_strength": 0.0003,
+    "pretrain_umap": "spectral",
+    "training_epoch": 400
+  },
+  "parameters": {
+    "n_components": 1,
+    "metric": "euclidean",
+    "spread": 1.0,
+    "optimizer_lr": 0.001,
+    "training_epoch": 400,
+    "edge_samples_per_epoch": 10000,
+    "batch_size": 500,
+    "negative_sample_rate": 5,
+    "n_epochs": 200,
+    "use_lr_scheduler": false,
+    "gradient_clip_value": 4.0,
+    "device": "cpu",
+    "n_jobs": 1,
+    "num_workers": 0,
+    "edge_sample_with_replacement": true,
+    "sample_buffer_size": 8192,
+    "n_neighbors": 80,
+    "min_dist": 0.1,
+    "repulsion_strength": 0.0003,
+    "random_state": 42,
+    "dims": [
+      4
+    ]
+  },
+  "seed": 42,
+  "training": {
+    "silhouette": 0.8929639458656311,
+    "signed_interval_gap": 13.289772033691406,
+    "gap_over_max_phase_width": 2.537152133150029,
+    "strictly_separated": true,
+    "common_interval": [
+      3.0072600841522217,
+      8.24532699584961
+    ],
+    "rare_interval": [
+      -10.568961143493652,
+      -10.282511711120605
+    ],
+    "common_std": 1.6194815635681152,
+    "rare_std": 0.09136730432510376
+  },
+  "heldout": {
+    "silhouette": 0.8912173509597778,
+    "signed_interval_gap": 13.288824081420898,
+    "gap_over_max_phase_width": 2.5368836331054276,
+    "strictly_separated": true,
+    "common_interval": [
+      3.0072216987609863,
+      8.245469093322754
+    ],
+    "rare_interval": [
+      -10.56872272491455,
+      -10.28160285949707
+    ],
+    "common_std": 1.6531111001968384,
+    "rare_std": 0.07908102869987488
+  },
+  "trustworthiness_15": 0.8211617877857387,
+  "graph_components": 2,
+  "graph_cross_phase_edges": 0,
+  "graph_cross_phase_weight": 0.0,
+  "fitted_a": 1.5769434602928674,
+  "fitted_b": 0.8950608781050403,
+  "last_loss": 0.00025195960552082397,
+  "pretraining": {
+    "target": "built-in UMAP spectral_layout, scaled by 10 (no UMAP SGD)",
+    "UMAP_n_epochs": 0,
+    "optimizer": "Adam",
+    "lr": 0.002,
+    "epochs": 1000,
+    "full_batch_size": 1000,
+    "final_mse": 0.1209229975938797,
+    "uses_phase_labels": false
+  },
+  "seconds": 48.957478541000455,
+  "run_directory": "runs/spectral_tanh_128_64_k80_gamma3e_minus4_seed42"
+}

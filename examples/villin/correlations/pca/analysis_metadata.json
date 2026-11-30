@@ -1,0 +1,29 @@
+{
+  "method": "PCA",
+  "dataset_id": "ALL153",
+  "n_frames": 50869,
+  "n_components": 10,
+  "random_state": 42,
+  "features_path": "/Users/lusmac/PycharmProjects/UMAP_dev/UMAP_cleaned copy/examples/villin headpiece/processed data/hp35_dihedrals_sincos_ALL153.npy",
+  "features_sha256": "e989317fd05c7e05f20ab91375654b337ab3f2dc3c6ce1b4d5e77c8d3483e543",
+  "paraumap_path": "/Users/lusmac/PycharmProjects/UMAP_dev/UMAP_cleaned copy/examples/villin headpiece/parametric UMAP/hp35_ALL153_parametric_umap_2d.npy",
+  "paraumap_sha256": "0dd4e6d61e7fb68db48124f88991b7d0191a4a84543371491970e7f5c2392d63",
+  "frame_stride": 30,
+  "raw_frames": 1526041,
+  "manifest_path": "/Users/lusmac/PycharmProjects/UMAP_dev/UMAP_cleaned copy/examples/villin headpiece/cluster structures/all_umap_frames_with_clusters.csv",
+  "manifest_sha256": "04b51fb15b773cf844170099d0e2f2630d5653d5d075cb616edc5967de73da07",
+  "row_alignment": "ALL153 concatenation, run/local/global frame IDs, stride, and embedding coordinates verified",
+  "correlation": "Pearson r over all frames; descriptive, not a held-out performance score",
+  "component_sign": "Signs are arbitrary; no sign alignment to ParaUMAP is performed",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "pandas": "3.0.2",
+    "matplotlib": "3.10.8"
+  },
+  "input_normalization": "none",
+  "centering": true,
+  "whiten": false,
+  "svd_solver": "full",
+  "sklearn_version": "1.7.2"
+}

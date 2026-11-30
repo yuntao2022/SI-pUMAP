@@ -1,0 +1,34 @@
+{
+  "method": "autoencoder",
+  "case": {
+    "case": 33,
+    "subset": "p0.1_rep1",
+    "rep": 1,
+    "seed": 314159,
+    "requested_p": 0.001,
+    "actual_p": 0.001006088570486912,
+    "n_majority": 57591,
+    "n_minority": 58,
+    "n_fit": 57649,
+    "source_case_index": 17
+  },
+  "selected": {
+    "candidate": "1024-256-64_random",
+    "hidden_layers": [
+      1024,
+      256,
+      64
+    ],
+    "validation_MSE": 0.8563125729560852,
+    "best_epoch": 1000,
+    "epochs": 1000
+  },
+  "auc_sign_from_validation": -1,
+  "validation_auroc": 0.5718295069443269,
+  "test_auroc": 0.571480709994148,
+  "device": "cuda",
+  "python": "/global/home/groups-sw/pc_multiscale/conda_envs_yuntaolu/ParaUMAP/bin/python",
+  "torch_version": "2.5.1+cu121",
+  "elapsed_seconds": 113.60780972696375,
+  "embedding_dimension": 1
+}

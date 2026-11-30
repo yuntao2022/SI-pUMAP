@@ -1,0 +1,24 @@
+{
+  "method": "pca",
+  "case": {
+    "case": 31,
+    "subset": "p0.1_rep0",
+    "rep": 0,
+    "seed": 42,
+    "requested_p": 0.001,
+    "actual_p": 0.001006088570486912,
+    "n_majority": 57591,
+    "n_minority": 58,
+    "n_fit": 57649,
+    "source_case_index": 8
+  },
+  "explained_variance_ratio": 0.06433969736099243,
+  "auc_sign_from_validation": -1,
+  "validation_auroc": 0.5264457954881163,
+  "test_auroc": 0.5264799479151966,
+  "device": "cpu",
+  "python": "/global/home/groups-sw/pc_multiscale/conda_envs_yuntaolu/ParaUMAP/bin/python",
+  "torch_version": "2.5.1+cu121",
+  "elapsed_seconds": 0.424697743030265,
+  "embedding_dimension": 1
+}

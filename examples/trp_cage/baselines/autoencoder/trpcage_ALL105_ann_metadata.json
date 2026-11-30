@@ -1,0 +1,99 @@
+{
+  "method": "mlcolvar AutoEncoderCV",
+  "protein": "Trp-cage",
+  "pdb_id": "2JOF",
+  "dataset_id": "ALL105",
+  "frame_stride": 30,
+  "features_path": "/root/examples/trp-cage-Copy2-0829/processed data/trpcage_dihedrals_sincos_ALL105.npy",
+  "rmsd_path": "/root/examples/trp-cage-Copy2-0829/RMSD/npy/trpcage_rmsd_ALL105.npy",
+  "input_dim": 72,
+  "output_dim": 2,
+  "encoder_layers": [
+    72,
+    256,
+    128,
+    32,
+    2
+  ],
+  "decoder_layers": [
+    2,
+    32,
+    128,
+    256,
+    72
+  ],
+  "activation": "Tanh",
+  "normalization": null,
+  "dtype": "float64",
+  "torchscript_device": "cpu",
+  "linear_operation": "y = x @ W.T + b",
+  "weight_layout": "[out_features, in_features]",
+  "flatten_order": "C",
+  "weight_count": 55360,
+  "bias_count": 418,
+  "verification": {
+    "n_samples": 1024,
+    "model_vs_encoder_max_abs_diff": 1.4573262125949782e-06,
+    "torchscript_vs_encoder_max_abs_diff": 0.0,
+    "torchscript_vs_saved_max_abs_diff": 1.4573262125949782e-06,
+    "torchscript_vs_saved_mean_abs_diff": 1.8945791224085154e-07,
+    "torchscript_vs_saved_rms_diff": 2.662861474783869e-07,
+    "torchscript_vs_saved_max_rel_diff": 0.00017091397678725844,
+    "saved_coordinate_rtol": 5e-05,
+    "saved_coordinate_atol": 5e-05
+  },
+  "linear_layers": [
+    {
+      "layer_index": 0,
+      "in_features": 72,
+      "out_features": 256,
+      "weight_shape": [
+        256,
+        72
+      ],
+      "bias_shape": [
+        256
+      ],
+      "has_bias": true
+    },
+    {
+      "layer_index": 1,
+      "in_features": 256,
+      "out_features": 128,
+      "weight_shape": [
+        128,
+        256
+      ],
+      "bias_shape": [
+        128
+      ],
+      "has_bias": true
+    },
+    {
+      "layer_index": 2,
+      "in_features": 128,
+      "out_features": 32,
+      "weight_shape": [
+        32,
+        128
+      ],
+      "bias_shape": [
+        32
+      ],
+      "has_bias": true
+    },
+    {
+      "layer_index": 3,
+      "in_features": 32,
+      "out_features": 2,
+      "weight_shape": [
+        2,
+        32
+      ],
+      "bias_shape": [
+        2
+      ],
+      "has_bias": true
+    }
+  ]
+}

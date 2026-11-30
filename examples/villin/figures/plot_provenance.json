@@ -1,0 +1,374 @@
+{
+  "n_frames_per_panel": 1526041,
+  "font_file": "/System/Library/Fonts/Supplemental/Times New Roman.ttf",
+  "figure_size_mm": [
+    304,
+    169
+  ],
+  "panel_gap_mm": 11,
+  "row_gap_mm": 11,
+  "left_margin_mm": 3,
+  "axis_labels": [
+    "CV1",
+    "CV2"
+  ],
+  "axis_label_size_pt": 17,
+  "tick_label_size_pt": 15,
+  "panel_title_size_pt": 20,
+  "axis_line_width_pt": 1.1,
+  "visible_panel_spines": [
+    "bottom",
+    "left"
+  ],
+  "category_counts": {
+    "A": 129787,
+    "B": 209954,
+    "C": 43658,
+    "D": 88994,
+    "E": 31863,
+    "F": 182776,
+    "G": 311885,
+    "H": 42882,
+    "I": 319498,
+    "J": 164744
+  },
+  "state_names": {
+    "A": "State A",
+    "B": "State B",
+    "C": "State C",
+    "D": "State D",
+    "E": "State E",
+    "F": "State F",
+    "G": "State G",
+    "H": "State H",
+    "I": "State I",
+    "J": "State J"
+  },
+  "category_colors": {
+    "A": "#E69F00",
+    "B": "#3C9D73",
+    "C": "#55A5CF",
+    "D": "#8B663E",
+    "E": "#3B5BA9",
+    "F": "#A05CAB",
+    "G": "#DA5966",
+    "H": "#206E73",
+    "I": "#B4B4B4",
+    "J": "#5C7FCE"
+  },
+  "folded_states": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "unfolded_states": [
+    "H",
+    "I",
+    "J"
+  ],
+  "compact_core": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "expanded_core": [
+    "I",
+    "J"
+  ],
+  "extended_core_assignment": {
+    "minimum_core_distance_A": 8.5,
+    "descriptor": "Ser2 \u03c8",
+    "wrapped_angle_domain_deg": "[-180, 180)",
+    "I_interval_deg": [
+      -120,
+      90
+    ],
+    "I_boundary_inclusion": "left-closed, right-open",
+    "J": "complement of I within the extended core"
+  },
+  "conformation_overlay_states": {
+    "Compact Core": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "Extended Core": [
+      "I",
+      "J"
+    ]
+  },
+  "rmsd": {
+    "reference": "2F4K.pdb",
+    "atom_selection": "C\u03b1",
+    "unit": "\u00c5",
+    "range": [
+      0.5441677942872047,
+      16.52546525001526
+    ],
+    "color_midpoint": 4.0,
+    "colormap": "viridis"
+  },
+  "assignment_descriptors": [
+    "Asp3 \u03c6",
+    "Ser2 \u03c8",
+    "Glu4 N\u00b7\u00b7\u00b7Leu1 O",
+    "Core distance",
+    "H3 count"
+  ],
+  "descriptors": [
+    "Asp3 \u03c6",
+    "Ser2 \u03c8",
+    "Glu4 N\u00b7\u00b7\u00b7Leu1 O",
+    "Core distance",
+    "H3 count"
+  ],
+  "descriptor_correlation": "Pearson correlation of the five state-assignment descriptors, using wrapped angles in degrees",
+  "axes_bounds": [
+    [
+      0.0699671052631579,
+      0.6026627218934911,
+      0.25470394736842106,
+      0.3113254437869823
+    ],
+    [
+      0.4781907894736842,
+      0.6026627218934911,
+      0.2680592105263158,
+      0.3113254437869823
+    ],
+    [
+      0.0699671052631579,
+      0.09349112426035504,
+      0.23562499999999997,
+      0.3421775147928994
+    ],
+    [
+      0.39904605263157894,
+      0.09349112426035504,
+      0.23562499999999997,
+      0.3421775147928994
+    ],
+    [
+      0.728125,
+      0.09349112426035504,
+      0.23562499999999997,
+      0.3421775147928994
+    ],
+    [
+      0.3361184210526316,
+      0.6026627218934911,
+      0.010493421052631579,
+      0.3113254437869823
+    ]
+  ],
+  "snapshot_crops": {
+    "compact_states.png": [
+      444,
+      277,
+      1185,
+      874
+    ],
+    "extended_states.png": [
+      342,
+      380,
+      1053,
+      791
+    ]
+  },
+  "arrow_origins": {
+    "A": {
+      "global_frame": 1097683,
+      "local_frame": 7683,
+      "dcd": "pnas2012-2f4k-360K-protein-109.dcd",
+      "pdb": "A_representative.pdb",
+      "si_pumap": [
+        13.618946117773543,
+        5.553946679536019
+      ],
+      "start": [
+        0.5402025302195468,
+        0.8172609433434723
+      ],
+      "end": [
+        0.8149342105263159,
+        0.8859408284023668
+      ]
+    },
+    "B": {
+      "global_frame": 484451,
+      "local_frame": 4451,
+      "dcd": "pnas2012-2f4k-360K-protein-048.dcd",
+      "pdb": "B_representative.pdb",
+      "si_pumap": [
+        15.296487126825818,
+        -0.7188098296660247
+      ],
+      "start": [
+        0.5643169317040541,
+        0.6788799718751739
+      ],
+      "end": [
+        0.8149342105263159,
+        0.7615976331360945
+      ]
+    },
+    "C": {
+      "global_frame": 419920,
+      "local_frame": 9920,
+      "dcd": "pnas2012-2f4k-360K-protein-041.dcd",
+      "pdb": "C_representative.pdb",
+      "si_pumap": [
+        12.558083520559162,
+        2.3396267359160206
+      ],
+      "start": [
+        0.5249527888116886,
+        0.7463510147091398
+      ],
+      "end": [
+        0.8149342105263159,
+        0.8148875739644971
+      ]
+    },
+    "D": {
+      "global_frame": 1205717,
+      "local_frame": 5717,
+      "dcd": "pnas2012-2f4k-360K-protein-120.dcd",
+      "pdb": "D_representative.pdb",
+      "si_pumap": [
+        12.718729447803405,
+        1.251769551881076
+      ],
+      "start": [
+        0.5272620500252831,
+        0.7223521979649087
+      ],
+      "end": [
+        0.8149342105263159,
+        0.7793609467455621
+      ]
+    },
+    "E": {
+      "global_frame": 1146174,
+      "local_frame": 6174,
+      "dcd": "pnas2012-2f4k-360K-protein-114.dcd",
+      "pdb": "E_representative.pdb",
+      "si_pumap": [
+        19.67449879988974,
+        1.6924471314974223
+      ],
+      "start": [
+        0.6272501957008406,
+        0.7320738237736181
+      ],
+      "end": [
+        0.8149342105263159,
+        0.7971242603550296
+      ]
+    },
+    "F": {
+      "global_frame": 399254,
+      "local_frame": 9254,
+      "dcd": "pnas2012-2f4k-360K-protein-039.dcd",
+      "pdb": "F_representative.pdb",
+      "si_pumap": [
+        18.041544856221126,
+        4.0270964407203085
+      ],
+      "start": [
+        0.6037767266226803,
+        0.7835776624726197
+      ],
+      "end": [
+        0.8149342105263159,
+        0.8681775147928995
+      ]
+    },
+    "G": {
+      "global_frame": 1410318,
+      "local_frame": 318,
+      "dcd": "pnas2012-2f4k-360K-protein-141.dcd",
+      "pdb": "G_representative.pdb",
+      "si_pumap": [
+        24.28708290420596,
+        2.610166055091731
+      ],
+      "start": [
+        0.6935554033663012,
+        0.752319283006018
+      ],
+      "end": [
+        0.8149342105263159,
+        0.8326508875739644
+      ]
+    },
+    "H": {
+      "global_frame": 870125,
+      "local_frame": 125,
+      "dcd": "pnas2012-2f4k-360K-protein-087.dcd",
+      "pdb": "H_representative.pdb",
+      "si_pumap": [
+        21.999252764514925,
+        2.7658405532148578
+      ],
+      "start": [
+        0.6606681867682199,
+        0.7557535607835016
+      ],
+      "end": [
+        0.8149342105263159,
+        0.8504142011834319
+      ]
+    },
+    "I": {
+      "global_frame": 453715,
+      "local_frame": 3715,
+      "dcd": "pnas2012-2f4k-360K-protein-045.dcd",
+      "pdb": "I_representative.pdb",
+      "si_pumap": [
+        19.35490079886883,
+        5.716255860204547
+      ],
+      "start": [
+        0.6226560221642913,
+        0.8208415864094332
+      ],
+      "end": [
+        0.8149342105263159,
+        0.6624970414201183
+      ]
+    },
+    "J": {
+      "global_frame": 1114230,
+      "local_frame": 4230,
+      "dcd": "pnas2012-2f4k-360K-protein-111.dcd",
+      "pdb": "J_representative.pdb",
+      "si_pumap": [
+        21.44183265776864,
+        4.623251760754447
+      ],
+      "start": [
+        0.652655355977746,
+        0.7967292254595294
+      ],
+      "end": [
+        0.8149342105263159,
+        0.5596568047337278
+      ]
+    }
+  }
+}

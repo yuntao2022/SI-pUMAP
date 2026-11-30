@@ -3,13 +3,13 @@ requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "umap-pytorch"
+name = "si_umap"
 version = "0.1.0"
-description = "A PyTorch-oriented implementation of Parametric Uniform Manifold Approximation and Projection"
+description = "Spectrally initialized parametric UMAP for learning collective variables"
 readme = "README.md"
+license = "MIT AND BSD-3-Clause"
+license-files = ["LICENSE", "LICENSE-UMAP.txt"]
 requires-python = ">=3.10,<3.13"
-license = "MIT"
-license-files = ["LICENSE"]
 keywords = [
     "dimension reduction",
     "manifold learning",
@@ -32,6 +32,7 @@ classifiers = [
 
 dependencies = [
     "numpy>=1.23",
+    "umap-learn",
     "scipy>=1.9",
     "scikit-learn>=1.2",
     "numba>=0.57",
@@ -46,6 +47,7 @@ Repository = "https://github.com/yuntao2022/Parametric_UMAP_PyTorch"
 Issues = "https://github.com/yuntao2022/Parametric_UMAP_PyTorch/issues"
 
 [project.optional-dependencies]
+examples = ["matplotlib", "pandas", "pillow", "mdtraj", "mlcolvar", "lightning", "plotly", "jupyter", "ase"]
 plot = [
     "matplotlib>=3.7",
     "pandas>=1.5",
@@ -67,8 +69,8 @@ dev = [
 
 [tool.setuptools.packages.find]
 include = [
-    "umap_pytorch",
-    "umap_pytorch.*",
+    "si_pumap",
+    "si_pumap.*",
 ]
 namespaces = false
 

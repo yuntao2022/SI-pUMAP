@@ -1,92 +1,79 @@
-# umap-pytorch
+# SI-pUMAP
 
-A PyTorch implementation of Parametric UMAP for dimensionality reduction and manifold learning.
+SI-pUMAP is a PyTorch implementation of **S**pectrally **I**nitialized Parametric **UMAP** for learning collective variables from atomistic ensembles [1]. 
 
-### Requirements
+## Requirements
 
-> Python 3.11–3.12
+> Python 3.11 or 3.12.
+>
 
-Dependencies:
+The installation command also installs PyTorch, NumPy, SciPy, scikit-learn, Numba, PyNNDescent, tqdm, and UMAP-learn.
+
+## Installation
+
+The distribution is named `si_umap`. In Python, import it as `si_pumap`.
+
+Clone the repository and install the package from source.
 
 ```bash
-python -m pip install torch numpy scipy scikit-learn numba pynndescent tqdm
-```
-
-### Installation
-
-Install the latest version from source:
-
-```bash
-git clone https://github.com/yuntao2022/Parametric_UMAP_PyTorch.git
-cd Parametric_UMAP_PyTorch
+git clone https://github.com/yuntao2022/SI-pUMAP.git
+cd SI-pUMAP
 python -m pip install .
 ```
 
-For development, install the package in editable mode:
+For development, use an editable install from the cloned repository.
 
 ```bash
-git clone https://github.com/yuntao2022/Parametric_UMAP_PyTorch.git
-cd Parametric_UMAP_PyTorch
 python -m pip install -e .
 ```
 
-### Quick Start
+## Quick start
+
+The example below uses `ParametricUMAP` to fit a custom encoder on 10,000 ten-dimensional points. For the full two-stage workflow with spectral pretraining, see the [Trp-cage](examples/trp_cage/train_si_pumap.ipynb) and [villin](examples/villin/train_si_pumap.ipynb) notebooks.
 
 ```python
-from umap_pytorch.parametric_umap_pytorch import ParametricUMAP
 import torch
-import torch.nn as nn
+from torch import nn
 
-# Generate input data: 
+from si_pumap import ParametricUMAP
+
 torch.manual_seed(42)
-features = torch.rand(10000, 10)
-input_dim= 10
-output_dim= 2
+input_dim = 10
+output_dim = 2
+features = torch.rand(10_000, input_dim)
 
-# Define the neural network
-class FNN(nn.Module):
-    def __init__(self, input_dim, output_dim):
-        super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(input_dim, 64), nn.Tanh(),
-            nn.Linear(64, 32), nn.Tanh(),
-            nn.Linear(32, output_dim)
-        )
+encoder = nn.Sequential(
+    nn.Linear(input_dim, 64),
+    nn.Tanh(),
+    nn.Linear(64, 32),
+    nn.Tanh(),
+    nn.Linear(32, output_dim),
+)
 
-    def forward(self, x):
-        return self.net(x)
-custom_encoder = FNN(input_dim, output_dim)
-
-# Parametric UMAP
 reducer = ParametricUMAP(
-  
-    # UMAP parameters
+    # UMAP graph
     n_neighbors=500,
     min_dist=0.8,
-  	dims=[input_dim],
+    dims=[input_dim],
     n_components=output_dim,
     metric="euclidean",
-  
-    # Sampling parameters
-    negative_sample_rate=1,# typically do not require adjustment
-    repulsion_strength=0.001,# We suggest setting repulsion_strength to about S/W
-  	n_epochs=500,# typically do not require adjustment
-    edge_sample_with_replacement=True, # typically do not require adjustment
-    edge_samples_per_epoch=100_000,# decide the sample size of positive pairs
-    # edge_samples_per_epoch * negative_sample_rate decides the sample size of negative pairs
-  
-    # PyTorch training parameters
-  	batch_size=2048,
+    n_epochs=500,
+    # Pair sampling
+    negative_sample_rate=1,
+    repulsion_strength=0.001,
+    edge_sample_with_replacement=True,
+    edge_samples_per_epoch=100_000,
+    # PyTorch training
+    encoder=encoder,
+    batch_size=2048,
     training_epoch=100,
-    encoder=custom_encoder,
-    optimizer_lr=1e-3,
     optimizer_class=torch.optim.Adam,
+    optimizer_lr=1e-3,
     gradient_clip_value=4.0,
     use_lr_scheduler=True,
     lr_scheduler_factor=0.5,
     lr_scheduler_patience=5,
     lr_scheduler_min_lr=1e-7,
-  
     # Device and performance parameters
     device=None,
     num_workers=0,
@@ -94,81 +81,75 @@ reducer = ParametricUMAP(
     random_state=42,
     verbose=True,
 )
+
 embedding = reducer.fit_transform(features)
+print(embedding.shape)  # (10000, 2)
 ```
 
-### Real-world examples on soft and condensed matter
+`edge_samples_per_epoch` sets the number of positive pairs per training epoch. Multiply it by `negative_sample_rate` to get the number of negative pairs. The logged ratio `S/W` of graph mass to complement mass is a starting point for tuning `repulsion_strength`.
 
-Additional examples using molecular dynamics datasets for **alanine dipeptide**, **chignolin**, **trp-cage**, **villin headpiece**, and **high-pressure ice** are available in the `examples/` directory.
+## Examples
 
-To run the examples, install the additional dependencies:
+The examples below accompany the SI-pUMAP study [1].
 
-```bash
-python -m pip install plotly mdtraj pandas
-```
+| Example | SI-pUMAP training code | Summary plot |
+| --- | --- | --- |
+| Two-state toy model | [train_si_pumap.py](examples/toy_model/training/train_si_pumap.py) | [summary.pdf](examples/toy_model/publication/summary.pdf) |
+| PbTiO₃ | [train_si_pumap.py](examples/PbTiO3/code/train_si_pumap.py) | [summary.pdf](examples/PbTiO3/figures/summary.pdf) |
+| Trp-cage | [train_si_pumap.ipynb](examples/trp_cage/train_si_pumap.ipynb) | [summary.pdf](examples/trp_cage/figures/summary.pdf) |
+| Villin headpiece | [train_si_pumap.ipynb](examples/villin/train_si_pumap.ipynb) | [summary.pdf](examples/villin/figures/summary.pdf) |
 
-File tree:
+Rendering protein structure overlays requires PyMOL, and exporting the reference-observable illustrations to PDF requires `rsvg-convert`.
 
-```
+### Data required for reproduction
+
+Restore the original `data/` directory under each of `examples/PbTiO3/`, `examples/trp_cage/`, and `examples/villin/` before running their reproduction or refitting workflows. The tetragonal PbTiO$_3$ trajectories will be made publicly available on Zenodo. The molecular dynamics trajectories of trp-cage and villin headpiece were obtained from D. E. Shaw Research and are available from D. E. Shaw Research upon request.
+
+### File layout
+
+```text
 examples/
-├── alanine dipeptide/
-│   ├── alanine dipeptide.pdb
-│   ├── parametric UMAP/
-│   ├── ParametricUMAP.ipynb
-│   ├── process.ipynb
-│   ├── processed data/
-│   ├── raw data/
-│   └── state label/
-│
-├── chignolin/
-│   ├── 2RVD.pdb
-│   ├── cluster structures/
-│   ├── conformation_pdb.ipynb
-│   ├── parametric UMAP/
-│   ├── ParametricUMAP.ipynb
-│   ├── process.ipynb
-│   ├── processed data/
-│   ├── raw data/
-│   └── RMSD/
-│
-├── trp-cage/
-│   ├── cluster structures/
-│   ├── conformation_pdb.ipynb
-│   ├── parametric UMAP/
-│   ├── ParametricUMAP.ipynb
-│   ├── process.ipynb
-│   ├── processed data/
-│   ├── raw data/
-│   ├── RMSD/
-│   └── trp_cage.pdb
-│
-├── villin headpiece/
-│   ├── cluster structures/
-│   ├── conformation_pdb.ipynb
-│   ├── parametric UMAP/
-│   ├── ParametricUMAP.ipynb
-│   ├── process.ipynb
-│   ├── processed data/
-│   ├── raw data/
-│   ├── RMSD/
-│   ├── hp35.pdb
-│   └── 2F4K.pdb
-│
-└── ice/
-    ├── ice_model/
-    ├── lammps_simulation/
-    ├── openmm_simulation/
-    ├── parametric UMAP/
-    └── ParametricUMAP.ipynb
+├── toy_model/
+│   ├── plot_toy_model.ipynb
+│   ├── publication/
+│   └── training/train_si_pumap.py
+├── PbTiO3/
+│   ├── README.md
+│   ├── code/
+│   ├── figures/
+│   └── results/
+├── trp_cage/
+│   ├── prepare_trajectory.ipynb
+│   ├── train_si_pumap.ipynb
+│   ├── baselines/
+│   ├── correlations/
+│   ├── figures/
+│   ├── states/
+│   └── structures/
+├── villin/
+│   ├── prepare_trajectory.ipynb
+│   ├── train_si_pumap.ipynb
+│   ├── baselines/
+│   ├── correlations/
+│   ├── figures/
+│   ├── states/
+│   └── structures/
+├── compute_protein_correlations.py
+└── replay_protein_embeddings.py
 ```
 
-For each protein, we provide three notebooks: `process.ipynb`, `ParametricUMAP.ipynb`, and `conformation_pdb.ipynb`. 
+## License
 
-- `process.ipynb` processes the raw trajectory data stored in `raw data` and generates the `processed data` and `RMSD` outputs. For alanine dipeptide, it generates `state label` instead of `RMSD`. 
+The original SI-pUMAP code is released under the [MIT License](LICENSE). Code adapted from UMAP is distributed under the [BSD 3-Clause License](LICENSE-UMAP.txt).
 
-- `ParametricUMAP.ipynb` applies parametric UMAP to the data in `processed data`, colors the resulting embedding using the corresponding `RMSD` values (`state label` for alanine dipeptide), and saves the outputs to `parametric UMAP`.
+## Citation
 
-- `conformation_pdb.ipynb` clusters the parametric UMAP embeddings and extracts several representative PDB structures from each cluster.
+[1] Y. Lu, Y. Qiu, and P. Xie, *Reconstruction versus Neighborhood Preservation in Learning Collective Variables from Imbalanced Atomistic Ensembles*, 2026.
 
-For the high-pressure ice, we provide one notebook `ParametricUMAP.ipynb`, applying parametric UMAP to the data in `openmm_simulation/results_npt`.
-
+```bibtex
+@unpublished{lu2026reconstruction,
+  author = {Lu, Yuntao and Qiu, Yunrui and Xie, Pinchen},
+  title  = {Reconstruction versus Neighborhood Preservation in Learning Collective Variables from Imbalanced Atomistic Ensembles},
+  year   = {2026},
+}
+```

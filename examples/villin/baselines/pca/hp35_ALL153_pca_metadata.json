@@ -1,0 +1,32 @@
+{
+  "method": "PCA",
+  "protein": "Villin headpiece",
+  "pdb_id": "2F4K",
+  "dataset_id": "ALL153",
+  "frame_stride": 30,
+  "features_path": "/root/examples/hp35/processed data/hp35_dihedrals_sincos_ALL153.npy",
+  "rmsd_path": "/root/examples/hp35/RMSD/npy/hp35_rmsd_ALL153.npy",
+  "input_dim": 124,
+  "output_dim": 2,
+  "n_samples": 50869,
+  "n_features_in": 124,
+  "svd_solver_requested": "auto",
+  "random_state": 42,
+  "feature_scaling": "none",
+  "centering": true,
+  "transform_formula": "(x - mean) @ components.T",
+  "explained_variance": [
+    3.536304047438909,
+    1.1923965231236457
+  ],
+  "explained_variance_ratio": [
+    0.1844765316409213,
+    0.062203128457195764
+  ],
+  "cumulative_explained_variance_ratio": 0.24667966009811704,
+  "scikit_learn_version": "1.7.2",
+  "coordinates_file": "hp35_ALL153_pca_2d.npy",
+  "parameters_file": "hp35_ALL153_pca_parameters.npz",
+  "model_file": "hp35_ALL153_pca_model.joblib",
+  "parameter_only_max_abs_diff": 7.993605777301127e-15
+}

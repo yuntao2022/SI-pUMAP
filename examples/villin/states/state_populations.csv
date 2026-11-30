@@ -1,0 +1,11 @@
+state,name,criteria,frames,percent,fold_status
+A,"φ in, ψ in, short N-cap","core < 8.50 Å, φ in, ψ in, N-cap < 4.50 Å",129787,8.50481736729223,Folded
+B,"φ in, ψ in, long N-cap","core < 8.50 Å, φ in, ψ in, N-cap ≥ 4.50 Å",209954,13.758083826057097,Folded
+C,"φ in, ψ out, short N-cap","core < 8.50 Å, φ in, ψ out, N-cap < 4.50 Å",43658,2.860866778808695,Folded
+D,"φ in, ψ out, long N-cap","core < 8.50 Å, φ in, ψ out, N-cap ≥ 4.50 Å",88994,5.831691284834418,Folded
+E,"φ out, ψ in, short N-cap","core < 8.50 Å, φ out, ψ in, N-cap < 4.50 Å",31863,2.0879517653850717,Folded
+F,"φ out, ψ in, long N-cap","core < 8.50 Å, φ out, ψ in, N-cap ≥ 4.50 Å",182776,11.9771356077589,Folded
+G,"φ out, ψ out, H3 ≥ 8","core < 8.50 Å, φ out, ψ out, H3 ≥ 8",311885,20.43752428670003,Folded
+H,"φ out, ψ out, H3 < 8","core < 8.50 Å, φ out, ψ out, H3 < 8",42882,2.8100162446487347,Unfolded
+I,"Extended core, central Ser2 ψ","core ≥ 8.50 Å, Ser2 ψ ∈ [-120°, 90°)",319498,20.936396859586342,Unfolded
+J,"Extended core, wraparound Ser2 ψ","core ≥ 8.50 Å, Ser2 ψ ∉ [-120°, 90°)",164744,10.795515978928483,Unfolded

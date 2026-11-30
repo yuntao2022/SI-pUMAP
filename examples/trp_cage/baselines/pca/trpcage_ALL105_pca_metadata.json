@@ -1,0 +1,32 @@
+{
+  "method": "PCA",
+  "protein": "Trp-cage",
+  "pdb_id": "2JOF",
+  "dataset_id": "ALL105",
+  "frame_stride": 30,
+  "features_path": "/root/examples/trp-cage-Copy2-0829/processed data/trpcage_dihedrals_sincos_ALL105.npy",
+  "rmsd_path": "/root/examples/trp-cage-Copy2-0829/RMSD/npy/trpcage_rmsd_ALL105.npy",
+  "input_dim": 72,
+  "output_dim": 2,
+  "n_samples": 34800,
+  "n_features_in": 72,
+  "svd_solver_requested": "auto",
+  "random_state": 42,
+  "feature_scaling": "none",
+  "centering": true,
+  "transform_formula": "(x - mean) @ components.T",
+  "explained_variance": [
+    3.810667753059385,
+    1.214027938326484
+  ],
+  "explained_variance_ratio": [
+    0.20019029801180704,
+    0.06377795980064575
+  ],
+  "cumulative_explained_variance_ratio": 0.2639682578124528,
+  "scikit_learn_version": "1.7.2",
+  "coordinates_file": "trpcage_ALL105_pca_2d.npy",
+  "parameters_file": "trpcage_ALL105_pca_parameters.npz",
+  "model_file": "trpcage_ALL105_pca_model.joblib",
+  "parameter_only_max_abs_diff": 4.884981308350689e-15
+}

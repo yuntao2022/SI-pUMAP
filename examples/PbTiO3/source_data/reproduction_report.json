@@ -1,0 +1,12 @@
+{
+  "runs_verified": 120,
+  "maximum_auroc_difference_from_saved_metadata": 0.0,
+  "test_rows": 14580,
+  "test_domain_counts": [
+    7290,
+    7290
+  ],
+  "panel_e_rows_per_subplot": 144342,
+  "figure_d_precision": "Five decimal places per run, matching the published completion logs.",
+  "error_bars": "Sample standard deviation across five repeats (ddof=1)."
+}

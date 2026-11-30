@@ -1,0 +1,29 @@
+{
+  "method": "PCA",
+  "dataset_id": "ALL105",
+  "n_frames": 34800,
+  "n_components": 10,
+  "random_state": 42,
+  "features_path": "/Users/lusmac/PycharmProjects/UMAP_dev/UMAP_cleaned copy/examples/trp-cage/processed data/trpcage_dihedrals_sincos_ALL105.npy",
+  "features_sha256": "49a87850a6d32d433b4b9a19774adcccd833d7c597250c5bfde6a73dc80bf038",
+  "paraumap_path": "/Users/lusmac/PycharmProjects/UMAP_dev/UMAP_cleaned copy/examples/trp-cage/parametric UMAP/trpcage_ALL105_two_stage_umap_2d.npy",
+  "paraumap_sha256": "70154c04165306c83f9ee9500b0f29c5a48e2e418ae32d9296ac11defc9bf3ea",
+  "frame_stride": 30,
+  "raw_frames": 1044000,
+  "manifest_path": "/Users/lusmac/PycharmProjects/UMAP_dev/UMAP_cleaned copy/examples/trp-cage/Compare/cluster structures/two_stage/all_umap_frames_with_clusters.csv",
+  "manifest_sha256": "a0a9f941062f93546d197e0dc46051e8683ca7d8c16cbc12f9924e5010b4da72",
+  "row_alignment": "ALL105 concatenation, run/local/global frame IDs, stride, and embedding coordinates verified",
+  "correlation": "Pearson r over all frames; descriptive, not a held-out performance score",
+  "component_sign": "Signs are arbitrary; no sign alignment to ParaUMAP is performed",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "pandas": "3.0.2",
+    "matplotlib": "3.10.8"
+  },
+  "input_normalization": "none",
+  "centering": true,
+  "whiten": false,
+  "svd_solver": "full",
+  "sklearn_version": "1.7.2"
+}
