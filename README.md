@@ -7,7 +7,7 @@ SI-pUMAP is a PyTorch implementation of **S**pectrally **I**nitialized Parametri
 > Python 3.11 or 3.12.
 >
 
-The installation command also installs PyTorch, NumPy, SciPy, scikit-learn, Numba, PyNNDescent, tqdm, and UMAP-learn.
+The installation command also installs PyTorch, NumPy, SciPy, scikit-learn, Numba, PyNNDescent, tqdm, and UMAP-learn [2-4].
 
 ## Installation
 
@@ -153,3 +153,11 @@ The original SI-pUMAP code is released under the [MIT License](LICENSE). Code ad
   year   = {2026},
 }
 ```
+
+## References
+
+[2] L. McInnes, J. Healy, and J. Melville, *UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction*, 2018.
+
+[3] T. Sainburg, L. McInnes, and T. Q. Gentner, *Parametric UMAP Embeddings for Representation and Semisupervised Learning*, Neural Comput., 33 (2021), pp. 2881–2907.
+
+[4] L. McInnes, J. Healy, N. Saul, and L. Großberger, *UMAP: Uniform Manifold Approximation and Projection*, J. Open Source Softw., 3 (2018), 861.
