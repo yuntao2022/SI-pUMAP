@@ -1,6 +1,6 @@
 # SI-pUMAP
 
-SI-pUMAP is a PyTorch implementation of **S**pectrally **I**nitialized Parametric **UMAP** for learning collective variables from atomistic ensembles [1]. 
+**SI-pUMAP** is a PyTorch implementation of **S**pectrally **I**nitialized Parametric **UMAP** for learning collective variables from atomistic ensembles [1]. 
 
 ## Requirements
 
