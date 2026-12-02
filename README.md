@@ -144,13 +144,17 @@ The original SI-pUMAP code is released under the [MIT License](LICENSE). Code ad
 
 ## Citation
 
-[1] Y. Lu, Y. Qiu, and P. Xie, *Reconstruction versus Neighborhood Preservation in Learning Collective Variables from Imbalanced Atomistic Ensembles*, 2026.
+[1] Y. Lu, Y. Qiu, and P. Xie, *Reconstruction versus Neighborhood Preservation in Learning Collective Variables from Imbalanced Atomistic Ensembles*, [arXiv:2612.00668](https://arxiv.org/abs/2612.00668), 2026.
 
 ```bibtex
-@unpublished{lu2026reconstruction,
-  author = {Lu, Yuntao and Qiu, Yunrui and Xie, Pinchen},
-  title  = {Reconstruction versus Neighborhood Preservation in Learning Collective Variables from Imbalanced Atomistic Ensembles},
-  year   = {2026},
+@misc{lu2026reconstruction,
+  author        = {Lu, Yuntao and Qiu, Yunrui and Xie, Pinchen},
+  title         = {Reconstruction versus Neighborhood Preservation in Learning Collective Variables from Imbalanced Atomistic Ensembles},
+  year          = {2026},
+  eprint        = {2612.00668},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.comp-ph},
+  url           = {https://arxiv.org/abs/2612.00668},
 }
 ```
 
