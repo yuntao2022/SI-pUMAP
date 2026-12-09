@@ -1,0 +1,34 @@
+{
+  "split": "80/10/10, rounded to whole frames",
+  "frames_per_domain": {
+    "training": 79,
+    "validation": 10,
+    "test": 10
+  },
+  "frame_indices": {
+    "training": [
+      0,
+      78
+    ],
+    "validation": [
+      79,
+      88
+    ],
+    "test": [
+      89,
+      98
+    ]
+  },
+  "environments_per_domain": {
+    "training_pool": 57591,
+    "validation": 7290,
+    "test": 7290
+  },
+  "minority_definition": "Label 1, PTO-minus-x; benchmark fractions apply to training subsets.",
+  "benchmarks": 40,
+  "split_files_sha256": {
+    "cases.json": "c6a13dcfd98cd58cc752b6ec2c74c11190fa1d81fd0d46b4b5dc000da1ef0419",
+    "subsets.npz": "4be6ba96ed88260dfb84d0dd179dffe83f4d3e78cc4536a2757a1cf8beb856d5",
+    "frame_blocks.csv": "84bb50448372a106d663ae1733d955f363e16fdbe93bb3c86e17f446627bd161"
+  }
+}

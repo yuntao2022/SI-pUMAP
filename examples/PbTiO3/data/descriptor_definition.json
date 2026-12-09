@@ -1,0 +1,54 @@
+{
+  "input_dimension": 24,
+  "units": "angstrom",
+  "definition": "Concatenation of eight Ti-to-O1(+x) Cartesian displacement vectors in a 2x2x2 block.",
+  "column_layout": "dx_0,dy_0,dz_0,dx_1,dy_1,dz_1,...,dx_7,dy_7,dz_7",
+  "cell_offsets_in_column_order": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "cell_offset_units": "integer crystallographic unit-cell offsets from the anchor",
+  "majority_label": 0,
+  "majority_domain": "+x",
+  "minority_label": 1,
+  "minority_domain": "-x",
+  "source_metadata": "/global/home/users/pinchenxie/p487_data/pinchenx/PbTiO3_local_structures_20261029/PTO_x_domains_700K/PTO-x/metadata.npz"
+}
