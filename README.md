@@ -4,10 +4,10 @@
 
 ## Requirements
 
-> Python 3.11 or 3.12.
+> Python 3.11 or 3.12. (Tested with Python 3.11.18.)
 >
 
-The installation command also installs PyTorch, NumPy, SciPy, scikit-learn, Numba, PyNNDescent, tqdm, and UMAP-learn [2-4].
+The installation command also installs PyTorch, NumPy, SciPy, scikit-learn, Numba, PyNNDescent, tqdm, and UMAP-learn [2-4]. (Tested with PyTorch `2.5.1+cu121`, NumPy `2.2.6`, SciPy `1.14.1`, scikit-learn `1.6.1`, Numba `0.61.2`, PyNNDescent `0.5.13`, tqdm `4.70.1`, and UMAP-learn `0.5.12`.)
 
 ## Installation
 
