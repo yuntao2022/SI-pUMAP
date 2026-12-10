@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use SI-pUMAP in your research, please cite this software."
+title: SI-pUMAP
+type: software
+version: "0.1.0"
+authors:
+  - given-names: Yuntao
+    family-names: Lu
+    affiliation: University of California, Berkeley
+    orcid: "https://orcid.org/0009-0005-1995-3025"
+  - given-names: Yunrui
+    family-names: Qiu
+    affiliation: University of Notre Dame
+    orcid: "https://orcid.org/0009-0003-2200-0490"
+  - given-names: Pinchen
+    family-names: Xie
+    affiliation: Lawrence Berkeley National Laboratory
+    orcid: "https://orcid.org/0000-0002-9330-4032"
+repository-code: "https://github.com/yuntao2022/SI-pUMAP"
+abstract: >-
+  SI-pUMAP is a PyTorch implementation of spectrally initialized parametric
+  UMAP for learning collective variables from atomistic ensembles. It includes
+  examples for a two-state toy model, ferroelectric PbTiO3, Trp-cage, and the
+  villin headpiece. The original SI-pUMAP code is released under the MIT
+  License. Code adapted from UMAP is distributed under the BSD 3-Clause License.
+license: MIT
+keywords:
+  - dimensionality reduction
+  - manifold learning
+  - collective variables
+  - parametric UMAP
+  - atomistic simulations
+references:
+  - type: article
+    title: Reconstruction versus Neighborhood Preservation in Learning Collective Variables from Imbalanced Atomistic Ensembles
+    authors:
+      - given-names: Yuntao
+        family-names: Lu
+      - given-names: Yunrui
+        family-names: Qiu
+      - given-names: Pinchen
+        family-names: Xie
+    year: 2026
+    doi: "10.48550/arXiv.2612.00668"
+    url: "https://arxiv.org/abs/2612.00668"
