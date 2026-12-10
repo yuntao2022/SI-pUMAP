@@ -28,7 +28,6 @@ keywords:
   - dimensionality reduction
   - manifold learning
   - collective variables
-  - parametric UMAP
   - atomistic simulations
 references:
   - type: article
