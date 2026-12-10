@@ -21,15 +21,22 @@ cd SI-pUMAP
 python -m pip install .
 ```
 
-For development, use an editable install from the cloned repository.
-
-```bash
-python -m pip install -e .
-```
-
 ## Quick start
 
-The example below uses `ParametricUMAP` to fit a custom encoder on 10,000 ten-dimensional points. For the full two-stage workflow with spectral pretraining, see the [Trp-cage](examples/trp_cage/train_si_pumap.ipynb) and [villin](examples/villin/train_si_pumap.ipynb) notebooks.
+- The following command trains SI-pUMAP from scratch on the bundled toy dataset. The script runs on CPU and saves the new embedding and training report in
+`examples/toy_model/training/rerun/`.
+
+```bash
+git clone https://github.com/yuntao2022/SI-pUMAP.git
+cd SI-pUMAP
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+python examples/toy_model/training/train_si_pumap.py \
+  --output-dir examples/toy_model/training/rerun
+```
+
+- The example below uses `ParametricUMAP` to fit a custom encoder on 10,000 ten-dimensional points. For the full two-stage workflow with spectral pretraining, see the [Trp-cage](examples/trp_cage/train_si_pumap.ipynb) and [villin](examples/villin/train_si_pumap.ipynb) notebooks.
 
 ```python
 import torch
@@ -115,6 +122,7 @@ examples/
 │   └── training/train_si_pumap.py
 ├── PbTiO3/
 │   ├── README.md
+│   ├── data/
 │   ├── code/
 │   ├── figures/
 │   └── results/
