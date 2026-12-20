@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "si_umap"
-version = "0.1.0"
+version = "0.1.1"
 description = "Spectrally initialized parametric UMAP for learning collective variables"
 readme = "README.md"
 license = "MIT AND BSD-3-Clause"
@@ -31,6 +31,7 @@ classifiers = [
 ]
 
 dependencies = [
+    "matplotlib>=3.7",
     "numpy>=1.23",
     "umap-learn",
     "scipy>=1.9",
@@ -42,14 +43,13 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yuntao2022/Parametric_UMAP_PyTorch"
-Repository = "https://github.com/yuntao2022/Parametric_UMAP_PyTorch"
-Issues = "https://github.com/yuntao2022/Parametric_UMAP_PyTorch/issues"
+Homepage = "https://github.com/yuntao2022/SI-pUMAP"
+Repository = "https://github.com/yuntao2022/SI-pUMAP"
+Issues = "https://github.com/yuntao2022/SI-pUMAP/issues"
 
 [project.optional-dependencies]
-examples = ["matplotlib", "pandas", "pillow", "mdtraj", "mlcolvar", "lightning", "plotly", "jupyter", "ase"]
+examples = ["pandas", "pillow", "mdtraj", "mlcolvar", "lightning", "plotly", "jupyter", "ase"]
 plot = [
-    "matplotlib>=3.7",
     "pandas>=1.5",
     "seaborn>=0.12",
     "scikit-image>=0.20",

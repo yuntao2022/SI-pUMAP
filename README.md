@@ -1,99 +1,37 @@
 # SI-pUMAP
 
-**SI-pUMAP** is a PyTorch implementation of **S**pectrally **I**nitialized Parametric **UMAP** for learning collective variables from atomistic ensembles [1]. 
+**SI-pUMAP** is a PyTorch implementation of **S**pectrally **I**nitialized **P**arametric **UMAP** for learning collective variables from atomistic ensembles [1]. It also serves as a general parametric dimensionality reduction algorithm.
 
 ## Requirements
 
 > Python 3.11 or 3.12. (Tested with Python 3.11.18.)
 >
 
-The installation command also installs PyTorch, NumPy, SciPy, scikit-learn, Numba, PyNNDescent, tqdm, and UMAP-learn [2-4]. (Tested with PyTorch `2.5.1+cu121`, NumPy `2.2.6`, SciPy `1.14.1`, scikit-learn `1.6.1`, Numba `0.61.2`, PyNNDescent `0.5.13`, tqdm `4.70.1`, and UMAP-learn `0.5.12`.)
+The installation command also installs PyTorch, NumPy, SciPy, scikit-learn, Numba, PyNNDescent, tqdm, Matplotlib, and UMAP-learn [2-4]. (Tested with PyTorch `2.5.1+cu121`, NumPy `2.2.6`, SciPy `1.14.1`, scikit-learn `1.6.1`, Numba `0.61.2`, PyNNDescent `0.5.13`, tqdm `4.70.1`, Matplotlib `3.11.2`, and UMAP-learn `0.5.12`.)
 
 ## Installation
 
 The distribution is named `si_umap`. In Python, import it as `si_pumap`.
-
-Clone the repository and install the package from source.
-
-```bash
-git clone https://github.com/yuntao2022/SI-pUMAP.git
-cd SI-pUMAP
-python -m pip install .
-```
-
-## Quick start
-
-- The following command trains SI-pUMAP from scratch on the bundled toy dataset. The script runs on CPU and saves the new embedding and training report in
-`examples/toy_model/training/rerun/`.
 
 ```bash
 git clone https://github.com/yuntao2022/SI-pUMAP.git
 cd SI-pUMAP
 python3.11 -m venv .venv
 source .venv/bin/activate
+python -m pip install --upgrade pip
 python -m pip install .
-python examples/toy_model/training/train_si_pumap.py \
-  --output-dir examples/toy_model/training/rerun
 ```
 
-- The example below uses `ParametricUMAP` to fit a custom encoder on 10,000 ten-dimensional points. For the full two-stage workflow with spectral pretraining, see the [Trp-cage](examples/trp_cage/train_si_pumap.ipynb) and [villin](examples/villin/train_si_pumap.ipynb) notebooks.
+## Quick start
 
-```python
-import torch
-from torch import nn
+- [Tiny ImageNet](https://zenodo.org/records/10720917) contains 120,000 images at 64 × 64 pixels across 200 classes.
+- The benchmark fits a 3D embedding to 384-dimensional frozen DINOv2 features from
+  90,000 images and uses another 10,000 for tuning.
 
-from si_pumap import ParametricUMAP
+- [Training script that calls `si_pumap()`](quick-start/tiny-imagenet/train.py).
+- [Interactive 3D viewer](quick-start/tiny-imagenet/all-points-3d.html).
 
-torch.manual_seed(42)
-input_dim = 10
-output_dim = 2
-features = torch.rand(10_000, input_dim)
-
-encoder = nn.Sequential(
-    nn.Linear(input_dim, 64),
-    nn.Tanh(),
-    nn.Linear(64, 32),
-    nn.Tanh(),
-    nn.Linear(32, output_dim),
-)
-
-reducer = ParametricUMAP(
-    # UMAP graph
-    n_neighbors=500,
-    min_dist=0.8,
-    dims=[input_dim],
-    n_components=output_dim,
-    metric="euclidean",
-    n_epochs=500,
-    # Pair sampling
-    negative_sample_rate=1,
-    repulsion_strength=0.001,
-    edge_sample_with_replacement=True,
-    edge_samples_per_epoch=100_000,
-    # PyTorch training
-    encoder=encoder,
-    batch_size=2048,
-    training_epoch=100,
-    optimizer_class=torch.optim.Adam,
-    optimizer_lr=1e-3,
-    gradient_clip_value=4.0,
-    use_lr_scheduler=True,
-    lr_scheduler_factor=0.5,
-    lr_scheduler_patience=5,
-    lr_scheduler_min_lr=1e-7,
-    # Device and performance parameters
-    device=None,
-    num_workers=0,
-    sample_buffer_size=8192,
-    random_state=42,
-    verbose=True,
-)
-
-embedding = reducer.fit_transform(features)
-print(embedding.shape)  # (10000, 2)
-```
-
-`edge_samples_per_epoch` sets the number of positive pairs per training epoch. Multiply it by `negative_sample_rate` to get the number of negative pairs. The logged ratio `S/W` of graph mass to complement mass is a starting point for tuning `repulsion_strength`.
+![Tiny ImageNet training summary for seed 73 showing the stage embeddings and loss curves](quick-start/tiny-imagenet/training-summary-seed-73.png)
 
 ## Examples
 
@@ -111,40 +49,6 @@ Rendering protein structure overlays requires PyMOL, and exporting the reference
 ### Data required for reproduction
 
 Restore the original `data/` directory under each of `examples/PbTiO3/`, `examples/trp_cage/`, and `examples/villin/` before running their reproduction or refitting workflows. The tetragonal PbTiO$_3$ trajectories will be made publicly available on Zenodo. The molecular dynamics trajectories of trp-cage and villin headpiece were obtained from D. E. Shaw Research and are available from D. E. Shaw Research upon request.
-
-### File layout
-
-```text
-examples/
-├── toy_model/
-│   ├── plot_toy_model.ipynb
-│   ├── publication/
-│   └── training/train_si_pumap.py
-├── PbTiO3/
-│   ├── README.md
-│   ├── data/
-│   ├── code/
-│   ├── figures/
-│   └── results/
-├── trp_cage/
-│   ├── prepare_trajectory.ipynb
-│   ├── train_si_pumap.ipynb
-│   ├── baselines/
-│   ├── correlations/
-│   ├── figures/
-│   ├── states/
-│   └── structures/
-├── villin/
-│   ├── prepare_trajectory.ipynb
-│   ├── train_si_pumap.ipynb
-│   ├── baselines/
-│   ├── correlations/
-│   ├── figures/
-│   ├── states/
-│   └── structures/
-├── compute_protein_correlations.py
-└── replay_protein_embeddings.py
-```
 
 ## License
 
