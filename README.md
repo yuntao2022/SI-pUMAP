@@ -1,13 +1,13 @@
 # SI-pUMAP
 
-**SI-pUMAP** is a PyTorch implementation of **S**pectrally **I**nitialized **P**arametric **UMAP** for learning collective variables from atomistic ensembles [1]. It also serves as a general parametric dimensionality reduction algorithm.
+**SI-pUMAP** is a PyTorch implementation of **S**pectrally **I**nitialized **P**arametric **UMAP** for learning collective variables from atomistic ensembles [1]. It also serves as a general parametric dimensionality reduction algorithm. Compared with Parametric UMAP [2], SI-pUMAP uses spectral initialization [3] and an unbiased Monte Carlo estimator of the weighted cross-entropy loss [4].
 
 ## Requirements
 
 > Python 3.11 or 3.12. (Tested with Python 3.11.18.)
 >
 
-The installation command also installs PyTorch, NumPy, SciPy, scikit-learn, Numba, PyNNDescent, tqdm, Matplotlib, and UMAP-learn [2-4]. (Tested with PyTorch `2.5.1+cu121`, NumPy `2.2.6`, SciPy `1.14.1`, scikit-learn `1.6.1`, Numba `0.61.2`, PyNNDescent `0.5.13`, tqdm `4.70.1`, Matplotlib `3.11.2`, and UMAP-learn `0.5.12`.)
+The installation command also installs PyTorch, NumPy, SciPy, scikit-learn, Numba, PyNNDescent, tqdm, Matplotlib, and UMAP-learn [2, 5, 6]. (Tested with PyTorch `2.5.1+cu121`, NumPy `2.2.6`, SciPy `1.14.1`, scikit-learn `1.6.1`, Numba `0.61.2`, PyNNDescent `0.5.13`, tqdm `4.70.1`, Matplotlib `3.11.2`, and UMAP-learn `0.5.12`.)
 
 ## Installation
 
@@ -56,7 +56,7 @@ The original SI-pUMAP code is released under the [MIT License](LICENSE). Code ad
 
 ## Citation
 
-[1] Y. Lu, Y. Qiu, and P. Xie, *Reconstruction versus Neighborhood Preservation in Learning Collective Variables from Imbalanced Atomistic Ensembles*, [arXiv:2612.00668](https://arxiv.org/abs/2612.00668), 2026.
+[1] Y. Lu, Y. Qiu, and P. Xie, *Reconstruction versus Neighborhood Preservation in Learning Collective Variables from Imbalanced Atomistic Ensembles*, [arXiv:2612.00668](https://arxiv.org/abs/2612.00668) (2026).
 
 ```bibtex
 @misc{lu2026reconstruction,
@@ -72,8 +72,12 @@ The original SI-pUMAP code is released under the [MIT License](LICENSE). Code ad
 
 ## References
 
-[2] L. McInnes, J. Healy, and J. Melville, *UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction*, 2018.
+[2] T. Sainburg, L. McInnes, and T. Q. Gentner, *Parametric UMAP Embeddings for Representation and Semisupervised Learning*, Neural Comput., 33 (2021), 2881–2907.
 
-[3] T. Sainburg, L. McInnes, and T. Q. Gentner, *Parametric UMAP Embeddings for Representation and Semisupervised Learning*, Neural Comput., 33 (2021), pp. 2881–2907.
+[3] D. Kobak and G. C. Linderman, *Initialization is critical for preserving global data structure in both t-SNE and UMAP*, Nat. Biotechnol., 39 (2021), 156–157.
 
-[4] L. McInnes, J. Healy, N. Saul, and L. Großberger, *UMAP: Uniform Manifold Approximation and Projection*, J. Open Source Softw., 3 (2018), 861.
+[4] S. Damrich and F. A. Hamprecht, *On UMAP’s True Loss Function*, Adv. Neural Inf. Process. Syst., 34 (2021), 5798–5809.
+
+[5] L. McInnes, J. Healy, and J. Melville, *UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction*, [arXiv:1802.03426](https://arxiv.org/abs/1802.03426) (2018).
+
+[6] L. McInnes, J. Healy, N. Saul, and L. Großberger, *UMAP: Uniform Manifold Approximation and Projection*, J. Open Source Softw., 3 (2018), 861.
